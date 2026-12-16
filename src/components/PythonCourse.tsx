@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, preconnect, preload } from "react-dom";
 import AuthButton from "./AuthButton";
 import { useAuth } from "./AuthProvider";
 import Spinner from "./Spinner";
@@ -25,15 +25,24 @@ const CourseHtml = memo(
   () => true,
 );
 
-/** Resuelve en true si el script cargó, false si falló (nunca rechaza). */
-function loadScript(src: string): Promise<boolean> {
-  return new Promise((resolve) => {
-    const s = document.createElement("script");
-    s.src = src;
-    s.onload = () => resolve(true);
-    s.onerror = () => resolve(false);
-    document.body.appendChild(s);
-  });
+/**
+ * Agrega los scripts y resuelve, para cada uno, true si cargó o false si falló (nunca rechaza).
+ * Se descargan en paralelo pero se ejecutan en el orden dado (async = false): Three.js antes que el motor.
+ */
+function loadScripts(srcs: string[]): Promise<boolean[]> {
+  return Promise.all(
+    srcs.map(
+      (src) =>
+        new Promise<boolean>((resolve) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = false;
+          s.onload = () => resolve(true);
+          s.onerror = () => resolve(false);
+          document.body.appendChild(s);
+        }),
+    ),
+  );
 }
 
 /**
@@ -42,6 +51,11 @@ function loadScript(src: string): Promise<boolean> {
  * así arranca con el progreso correcto.
  */
 export default function PythonCourse({ html }: { html: string }) {
+  // Three.js y el motor se empiezan a bajar apenas llega la página (van como <link rel="preload"> en el HTML),
+  // mientras se carga la app y se averigua la sesión. Después se ejecutan desde la caché, sin esperar la red.
+  preconnect("https://cdnjs.cloudflare.com");
+  preload(THREE_URL, { as: "script" });
+  preload(ENGINE_URL, { as: "script" });
   const { ready } = useAuth();
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const started = useRef(false);
@@ -69,8 +83,7 @@ export default function PythonCourse({ html }: { html: string }) {
     window.__pythonEngineRoot = rootRef.current;
     (async () => {
       // Si Three.js no carga, el curso igual arranca: muestra un aviso en lugar de las escenas 3D.
-      await loadScript(THREE_URL);
-      const ok = await loadScript(ENGINE_URL);
+      const [, ok] = await loadScripts([THREE_URL, ENGINE_URL]);
       // El motor muestra una clase al ejecutarse; si no hay ninguna visible, algo falló.
       setStatus(ok && document.querySelector(".lesson:not([hidden])") ? "ready" : "error");
     })();
