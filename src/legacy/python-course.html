@@ -1,0 +1,2047 @@
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="/" id="home" aria-label="Volver al inicio">Aprendé a programar</a> <span id="bcl"></span></div>
+    <div id="auth-slot"></div>
+    <div class="prog" id="progw" aria-label="Progreso de la clase"><div class="pb"><i id="pbar"></i></div><span id="pnum">0/7</span></div>
+  </div>
+  <div class="wrap"><nav class="nav scroll" id="nav" aria-label="Secciones"></nav></div>
+</header>
+
+
+
+<main class="lesson" id="clase-1" hidden>
+<section class="hero" id="robot">
+  <div class="wrap">
+    <h1>Programar es <b>darle instrucciones</b> a una computadora</h1>
+    <p class="lead">Antes de escribir una sola línea de código, probá esto: armá la lista de pasos para que el robot llegue a la estrella. Él va a hacer <em>exactamente</em> lo que le digas, ni más ni menos.</p>
+    <div class="game">
+      <div class="stage" id="stage">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="lv" id="lv"></div>
+        <p class="mission" id="mission"></p>
+        <div class="cmds">
+          <button data-c="F"><b>↑</b>Avanzar</button>
+          <button data-c="L"><b>↺</b>Girar izq.</button>
+          <button data-c="R"><b>↻</b>Girar der.</button>
+        </div>
+        <ol class="plist" id="plist" aria-label="Tu programa"></ol>
+        <div class="acts"><button class="main" id="run">▶ Ejecutar</button><button id="clear">Borrar</button></div>
+        <div class="msg" id="msg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programar">
+  <div class="wrap">
+    <h2>¿Qué es programar?</h2>
+    <p class="big">La computadora <b>no piensa ni adivina</b>: hace exactamente lo que le decís, paso a paso y en orden.</p>
+    <div class="two">
+      <div class="card"><div class="k">Programa</div><p>Es una lista de instrucciones escritas en un idioma que la computadora entiende. Lo que armaste con el robot ya es un programa.</p></div>
+      <div class="card"><div class="k">Lenguaje de programación</div><p>Es ese "idioma". Hay muchos (Python, JavaScript, Java…). En este curso usamos <strong>Python</strong>, porque se lee casi como inglés y es de los más usados del mundo.</p></div>
+      <div class="card"><div class="k">Error (bug)</div><p>Si el robot chocó una roca, no fue culpa del robot: la instrucción estaba mal. Equivocarse es parte normal de programar; lo importante es encontrar el paso que falló.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="algoritmo">
+  <div class="wrap">
+    <h2>Algoritmo: la receta de pasos</h2>
+    <p>Un <strong>algoritmo</strong> es la lista ordenada de pasos para resolver un problema. Lo usás todos los días sin darte cuenta: cocinar, vestirte, hacer un mate. Y como con el robot, <strong>el orden importa</strong>: si cebás antes de poner la yerba, sale mal.</p>
+    <h3>Desafío: ordená los pasos para hacer un mate</h3>
+    <ol class="order" id="order"></ol>
+    <button class="main" id="chk">Comprobar orden</button>
+    <div class="fb" id="ofb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="decisiones">
+  <div class="wrap">
+    <h2>Decisiones: "si pasa esto, hago aquello"</h2>
+    <p>Los programas también toman decisiones. Cuando el mate se lava, hay que cambiar la yerba; si no, se sigue cebando. Elegí una respuesta y mirá qué camino toma el algoritmo:</p>
+    <div class="flow">
+      <div class="q">¿El mate está lavado?<div><button data-a="si" aria-pressed="false">Sí</button><button data-a="no" aria-pressed="false">No</button></div></div>
+      <div class="br"><div id="bSi"><small>Si es "sí"</small>Cambiar la yerba</div><div id="bNo"><small>Si es "no"</small>Seguir cebando</div></div>
+    </div>
+    <p>Escrito en <strong>pseudocódigo</strong> (instrucciones en español, con forma de programa):</p>
+<pre class="code"><span class="kw">SI</span> el mate está lavado <span class="kw">ENTONCES</span>
+    cambiar la yerba
+<span class="kw">SI NO</span>
+    seguir cebando</pre>
+    <p>En Python esto se escribe con <code>if</code> y <code>else</code>. Lo vemos a fondo en la Clase 4.</p>
+  </div>
+</section>
+
+<section id="python">
+  <div class="wrap">
+    <h2>Tu primer programa en Python</h2>
+    <p>Para que la computadora muestre un mensaje en pantalla, Python usa <code>print</code>, que significa "imprimir" o "mostrar". Tocá <strong>Ejecutar</strong>: el código corre de verdad, acá en tu navegador.</p>
+    <div class="how">
+      <div><code>print</code><br>la instrucción: "mostrá esto"</div>
+      <div><code>( )</code><br>adentro va lo que querés mostrar</div>
+      <div><code>" "</code><br>las comillas marcan que es texto</div>
+    </div>
+    <div class="ed" data-k="play"><div class="edbar"><span>hola.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código">print("Hola, mundo")</textarea><pre class="out" aria-live="polite"></pre></div>
+    <p style="font-size:15px;color:var(--mute)">¿Preferís programar en tu compu desde el principio? En la <a href="#clase-0" style="color:var(--rose)">Clase 0</a> te explicamos cómo instalar Python y VS Code.</p>
+    <p id="pystat">Python se carga la primera vez que ejecutás (tarda un par de segundos).</p>
+    <p><strong>Probá romperlo a propósito:</strong> borrá una comilla o escribí <code>prin</code> en vez de <code>print</code> y ejecutá. Vas a ver un mensaje de error explicado. Leer errores es una de las habilidades más importantes de un programador.</p>
+  </div>
+</section>
+
+<section id="ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <p>Se corrigen solos. Tu avance queda guardado en este navegador.</p>
+
+    <div class="ex" id="ex1" data-ck="e1">
+      <h3><span class="n">1.</span> El algoritmo para cruzar la calle <span class="done">· ✓ Hecho</span></h3>
+      <p>Escribí los pasos, uno por línea. Mínimo 5 pasos y al menos una decisión del tipo "si… entonces…".</p>
+      <textarea class="txt" id="t1" aria-label="Tu algoritmo" placeholder="1. Ir hasta la esquina&#10;2. …"></textarea>
+      <button class="main" id="b1" style="margin-top:10px">Revisar</button>
+      <ul class="ck" id="c1"></ul>
+      <details><summary>Ver una respuesta posible</summary><pre class="code" style="margin-top:10px">1. Ir hasta la esquina
+2. Mirar el semáforo
+3. Si está en rojo para los autos, entonces seguir al paso 5
+4. Si no, esperar y volver al paso 2
+5. Mirar a ambos lados
+6. Cruzar caminando</pre></details>
+    </div>
+
+    <div class="ex" id="ex2" data-ck="e2">
+      <h3><span class="n">2.</span> Mostrá tu nombre <span class="done">· ✓ Hecho</span></h3>
+      <p>Cambiá el programa para que muestre tu nombre en lugar de "Hola, mundo".</p>
+      <div class="ed" data-k="e2"><div class="edbar"><span>nombre.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2">print("Hola, mundo")</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex" id="ex3" data-ck="e3">
+      <h3><span class="n">3.</span> Tres mensajes <span class="done">· ✓ Hecho</span></h3>
+      <p>Hacé un programa que muestre 3 mensajes, uno debajo del otro. Pista: cada <code>print</code> escribe una línea nueva.</p>
+      <div class="ed" data-k="e3"><div class="edbar"><span>mensajes.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3"></textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="wrap">
+    <h2>Cómo usar la IA mientras aprendés</h2>
+    <p class="big">La IA es tu <b>profe particular</b>, no quien hace la tarea por vos.</p>
+    <div class="tips">
+      <div><b>Intentalo primero</b>Escribí tu código aunque esté mal. Recién después pedí ayuda.</div>
+      <div><b>Preguntá por el error</b>"¿Qué significa este error?" sirve más que "arreglámelo".</div>
+      <div><b>Pedí el porqué</b>Si te da una solución, preguntá por qué funciona hasta entenderla.</div>
+    </div>
+    <a class="next" href="#clase-2">Seguir con la Clase 2: Variables →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-2" hidden>
+<section class="hero" id="v-cajas">
+  <div class="wrap">
+    <h1>Una variable es una <b>caja con nombre</b></h1>
+    <p class="lead">Los programas necesitan recordar cosas: tu nombre, un puntaje, un precio. Para eso usan <strong>variables</strong>: cajas con una etiqueta donde guardás un valor y lo usás después.</p>
+    <div class="game">
+      <div class="stage" id="stage2">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <p class="mission">Creá tus propias cajas. Escribí un nombre y un valor, y tocá Guardar. Probá con texto entre comillas, números enteros, decimales y True o False.</p>
+        <div class="asg">
+          <label for="vn">Nombre</label>
+          <input id="vn" value="ciudad" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nombre de la variable">
+          <span>=</span>
+          <input id="vv" value='"Rosario"' autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Valor de la variable">
+        </div>
+        <div class="chips" id="vchips" aria-label="Ejemplos rápidos"></div>
+        <div class="acts"><button class="main" id="vsave">Guardar en la caja</button><button id="vclear">Vaciar</button></div>
+        <div class="msg" id="vmsg" aria-live="polite"></div>
+        <pre class="code" id="vcode" aria-label="Tu código en Python"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-reglas">
+  <div class="wrap">
+    <h2>Cómo se crea una variable</h2>
+    <p class="big">Se escribe <b>nombre = valor</b>. El <b>=</b> no significa "es igual": significa <b>"guardá esto acá"</b>.</p>
+    <div class="two">
+      <div class="card"><div class="k">Nombres que sí</div><p><code>edad</code> · <code>mi_nombre</code> · <code>precio_total</code> · <code>jugador2</code></p></div>
+      <div class="card"><div class="k">Nombres que no</div><p><code>2jugador</code> (empieza con número) · <code>mi nombre</code> (tiene espacio) · <code>print</code> (ya lo usa Python)</p></div>
+      <div class="card"><div class="k">Buena costumbre</div><p>Usá nombres que expliquen qué guardan. <code>precio</code> se entiende; <code>x</code> no. Python distingue mayúsculas: <code>Edad</code> y <code>edad</code> son cajas distintas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-asignar">
+  <div class="wrap">
+    <h2>Paso a paso: una caja que cambia</h2>
+    <p>La computadora lee el código de arriba hacia abajo, una línea por vez. Cuando guardás un valor nuevo en una caja, el viejo se pierde. Tocá <strong>Siguiente</strong> y mirá qué pasa en la memoria:</p>
+    <div class="tr">
+      <div class="lines" id="tlines"></div>
+      <div class="mem">
+        <h3>Memoria</h3><div id="tmem"><div class="var" style="opacity:.4"><span>(vacía)</span></div></div>
+        <h3>Pantalla</h3><pre class="out" id="tout" style="border:0;padding:4px 0"></pre>
+      </div>
+    </div>
+    <p class="note" id="tnote" aria-live="polite">Todavía no se ejecutó ninguna línea.</p>
+    <div class="acts" style="max-width:420px"><button class="main" id="tnext">Siguiente paso ▶</button><button id="treset">Reiniciar</button></div>
+  </div>
+</section>
+
+<section id="v-tipos">
+  <div class="wrap">
+    <h2>Tipos de datos: qué hay adentro de la caja</h2>
+    <p>No todos los valores son iguales. Python distingue el tipo de cada uno, y eso define qué podés hacer con él.</p>
+    <div class="types">
+      <div style="--c:#ff8fa3"><b>Texto · str</b>Siempre entre comillas.<br><code>"Ana"</code> · <code>'hola'</code> · <code>"42"</code></div>
+      <div style="--c:#8f7aa8"><b>Entero · int</b>Números sin decimales.<br><code>20</code> · <code>-5</code> · <code>1500</code></div>
+      <div style="--c:#b9a3d6"><b>Decimal · float</b>Con punto, no con coma.<br><code>3.14</code> · <code>0.5</code> · <code>-2.0</code></div>
+      <div style="--c:#f4eefa"><b>Booleano · bool</b>Solo dos valores, con mayúscula.<br><code>True</code> · <code>False</code></div>
+    </div>
+    <h3>Desafío: ¿de qué tipo es cada valor?</h3>
+    <div class="quiz" id="quiz"></div>
+    <div class="fb" id="qfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="v-ops">
+  <div class="wrap">
+    <h2>Operaciones: hacer cosas con las cajas</h2>
+    <p>Con números podés hacer cuentas como en una calculadora:</p>
+    <div class="ops" id="ops"></div>
+    <p>Con texto, el <code>+</code> no suma: <strong>pega</strong>. <code>"Hola, " + "Ana"</code> da <code>Hola, Ana</code>.</p>
+    <div class="warn">
+      <h3>El error más común: mezclar texto y números</h3>
+      <p><code>print("Tengo " + 20 + " años")</code> da error, porque Python no sabe pegar un texto con un número. Tres formas de arreglarlo:</p>
+<pre class="code" style="margin:0">print("Tengo " + str(20) + " años")   <span class="kw"># str() convierte a texto</span>
+print("Tengo", 20, "años")           <span class="kw"># las comas separan con espacio</span>
+print(f"Tengo {20} años")            <span class="kw"># f-string: lo más práctico</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="v-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Ejecutá este programa, después cambiá los valores y volvé a ejecutar. Fijate que <code>total</code> se calcula solo a partir de las otras cajas.</p>
+    <div class="ed" data-k="v_play"><div class="edbar"><span>compra.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:220px">precio = 1500
+cantidad = 3
+total = precio * cantidad
+print("Total:", total)
+
+nombre = "Ana"
+print("Hola, " + nombre)
+print(f"{nombre} gastó {total} pesos")
+
+print(type(total))</textarea><pre class="out" aria-live="polite"></pre></div>
+    <p><code>type( )</code> te dice de qué tipo es un valor: probá cambiar <code>total</code> por <code>nombre</code>.</p>
+  </div>
+</section>
+
+<section id="v-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <p>Se corrigen solos al ejecutar.</p>
+
+    <div class="ex" data-ck="v_e1">
+      <h3><span class="n">1.</span> Tu ficha personal <span class="done">· ✓ Hecho</span></h3>
+      <p>Completá las tres variables con tus datos (la edad como número, sin comillas) y mostrá una frase como: <em>Me llamo Ana, tengo 20 años y vivo en Rosario</em>.</p>
+      <div class="ed" data-k="v_e1"><div class="edbar"><span>ficha.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:170px"># Completá con tus datos
+nombre =
+edad =
+ciudad =
+
+# Mostrá la frase acá
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex" data-ck="v_e2">
+      <h3><span class="n">2.</span> ¿Cuánto paga cada uno? <span class="done">· ✓ Hecho</span></h3>
+      <p>Cuatro amigos piden una pizza. Hacé que Python calcule cuánto paga cada uno usando las variables (no escribas el resultado a mano).</p>
+      <div class="ed" data-k="v_e2"><div class="edbar"><span>pizza.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:150px">precio_pizza = 12000
+personas = 4
+# Calculá cuánto paga cada uno y mostralo
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex" data-ck="v_e3">
+      <h3><span class="n">3.</span> Encontrá el error <span class="done">· ✓ Hecho</span></h3>
+      <p>Este programa no funciona. Ejecutalo, leé el error y arreglalo para que muestre <em>Tengo 20 años</em>.</p>
+      <div class="ed" data-k="v_e3"><div class="edbar"><span>error.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3">edad = 20
+print("Tengo " + edad + " años")</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-3">Seguir con la Clase 3: Pedir datos →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-3" hidden>
+<section class="hero" id="i-maquina">
+  <div class="wrap">
+    <h1>Programas que <b>te preguntan</b> cosas</h1>
+    <p class="lead">Hasta ahora los programas hacían siempre lo mismo. Con <code>input()</code> pueden pedirle datos a quien los usa: entra un dato, el programa lo procesa y sale un resultado. Probá la máquina:</p>
+    <div class="game">
+      <div>
+        <div class="stage" id="stage3">Cargando el mundo 3D…</div>
+        <div class="flowbar" id="mflow"><div><b>Entrada</b>input()</div><div><b>Proceso</b>cuentas</div><div><b>Salida</b>print()</div></div>
+      </div>
+      <div class="panel">
+        <div class="lv" id="mtabs"></div>
+        <div class="lines" id="mcode" style="font-size:13px"></div>
+        <p class="prom" id="mprompt"></p>
+        <div class="mline asg" style="display:flex;margin:0"><input id="min" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"><button class="main" id="msend">Enviar</button></div>
+        <div class="msg" id="mmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="i-input">
+  <div class="wrap">
+    <h2>Cómo funciona input()</h2>
+    <p class="big">Cuando Python llega a <b>input()</b>, <b>se frena y espera</b> a que escribas algo. Lo que escribís se guarda en una variable.</p>
+<pre class="code" style="margin-top:20px">nombre = input("¿Cómo te llamás? ")
+<span class="kw">#  ↑ caja       ↑ el mensaje que ve la persona</span></pre>
+    <div class="two">
+      <div class="card"><div class="k">1. Muestra el mensaje</div><p>El texto entre comillas aparece en pantalla. Dejá un espacio al final para que la respuesta no quede pegada.</p></div>
+      <div class="card"><div class="k">2. Espera</div><p>El programa no sigue hasta que la persona escribe y aprieta Enter.</p></div>
+      <div class="card"><div class="k">3. Guarda</div><p>Lo que escribió queda guardado en la variable de la izquierda, listo para usar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="i-texto">
+  <div class="wrap">
+    <h2>La trampa: input() siempre devuelve texto</h2>
+    <p>Aunque escribas un número, <code>input()</code> te lo entrega como texto (<code>str</code>). Para hacer cuentas tenés que convertirlo con <code>int()</code> (enteros) o <code>float()</code> (decimales). Escribí distintas cosas y mirá qué pasa. Probá con un número y con una palabra:</p>
+    <div class="mline asg" style="display:flex;max-width:420px;margin:0"><input id="cin" value="20" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lo que escribe la persona"></div>
+    <div class="pipe">
+      <div class="st"><small>Lo que escribís</small><code id="cv0"></code></div><span class="ar">input() →</span>
+      <div class="st"><small>Lo que guarda · str</small><code id="cv1"></code></div><span class="ar">int() →</span>
+      <div class="st" id="cv2b"><small id="cv2s">Convertido · int</small><code id="cv2"></code></div>
+    </div>
+    <div class="sums">
+      <div>Sin convertir: <span id="s1q"></span><b id="s1" class="e"></b></div>
+      <div>Convertido: <span id="s2q"></span><b id="s2"></b></div>
+    </div>
+    <p class="fb" id="cfb" aria-live="polite"></p>
+    <div class="ops" style="margin-top:24px">
+      <div><b>int( )</b> a entero<code>int("25")</code>da 25</div>
+      <div><b>float( )</b> a decimal<code>float("2.5")</code>da 2.5</div>
+      <div><b>str( )</b> a texto<code>str(25)</code>da "25"</div>
+      <div><b>todo junto</b> lo más usado<code>int(input())</code>pide y convierte</div>
+    </div>
+  </div>
+</section>
+
+<section id="i-eps">
+  <div class="wrap">
+    <h2>Entrada, proceso y salida</h2>
+    <p class="big">Casi todo programa tiene tres partes: lo que <b>entra</b>, lo que <b>hace</b> y lo que <b>muestra</b>.</p>
+    <p>Antes de programar, conviene separar el problema en esas partes. Es la forma en que se piensa un programa en la materia. Probá con este problema: <strong>"calcular el precio final de una compra con descuento"</strong>. ¿Cada cosa es entrada, proceso o salida?</p>
+    <div class="quiz" id="epsq"></div>
+    <div class="fb" id="epsfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="i-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Al ejecutar, el programa se va a frenar y te va a aparecer un casillero para responder. Escribí y tocá Enviar (o Enter).</p>
+    <div class="ed" data-k="i_play"><div class="edbar"><span>charla.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:170px">nombre = input("¿Cómo te llamás? ")
+edad = int(input("¿Cuántos años tenés? "))
+
+print(f"¡Hola, {nombre}!")
+print(f"El año que viene vas a tener {edad + 1} años")</textarea><pre class="out" aria-live="polite"></pre></div>
+    <p>Probá sacar el <code>int( )</code> de la segunda línea y ejecutalo de nuevo. ¿Qué error aparece y por qué?</p>
+  </div>
+</section>
+
+<section id="i-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <p>Al ejecutar, respondé las preguntas de tu propio programa. Se corrigen solos al terminar.</p>
+
+    <div class="ex" data-ck="i_e1">
+      <h3><span class="n">1.</span> Saludo personalizado <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí el nombre y la ciudad de la persona, y mostrá un saludo que use los dos datos. Por ejemplo: <em>Hola Luz, ¡qué lindo es Córdoba!</em></p>
+      <div class="ed" data-k="i_e1"><div class="edbar"><span>saludo.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:150px"># Pedí el nombre y la ciudad, y mostrá un saludo
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex" data-ck="i_e2">
+      <h3><span class="n">2.</span> ¿Cuántos años cumplís? <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí el año de nacimiento y mostrá cuántos años cumple la persona este año. Acordate: lo que llega de <code>input()</code> es texto.</p>
+      <div class="ed" data-k="i_e2"><div class="edbar"><span>edad.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:150px">anio_actual = 2026
+# Pedí el año de nacimiento y mostrá cuántos años cumple este año
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="ex" data-ck="i_e3">
+      <h3><span class="n">3.</span> Conversor de temperatura <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí una temperatura en grados Celsius y mostrala en Fahrenheit. La fórmula es <code>F = C * 9 / 5 + 32</code>. Usá <code>float()</code> para aceptar decimales como 36.5.</p>
+      <div class="ed" data-k="i_e3"><div class="edbar"><span>temperatura.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:150px"># Pedí los grados Celsius y mostrá los Fahrenheit
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-4">Seguir con la Clase 4: Decisiones →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-4" hidden>
+<section class="hero" id="d-camino">
+  <div class="wrap">
+    <h1>Programas que <b>toman decisiones</b></h1>
+    <p class="lead">Con <code>if</code> el programa elige un camino según una condición. Si la condición es verdadera (<code>True</code>) va por un lado; si es falsa (<code>False</code>), por el otro. Mandá la pelota y mirá qué camino toma:</p>
+    <div class="game">
+      <div class="stage" id="stage4">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="lv" id="dtabs"></div>
+        <div class="lines" id="dcode" style="font-size:13px"></div>
+        <p class="prom" id="dprompt"></p>
+        <div class="mline asg" style="display:flex;margin:0"><input id="din" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"><button class="main" id="dsend">Evaluar</button></div>
+        <div class="msg" id="dmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="d-comparar">
+  <div class="wrap">
+    <h2>Comparar: la pregunta detrás de cada decisión</h2>
+    <p>Una condición es una pregunta que solo puede responderse con <code>True</code> (verdadero) o <code>False</code> (falso). Para armarlas se usan comparadores:</p>
+    <div class="ops">
+      <div><b>==</b> igual a<code>5 == 5</code>True</div><div><b>!=</b> distinto de<code>5 != 3</code>True</div>
+      <div><b>&gt;</b> mayor que<code>7 &gt; 9</code>False</div><div><b>&lt;</b> menor que<code>2 &lt; 9</code>True</div>
+      <div><b>&gt;=</b> mayor o igual<code>18 &gt;= 18</code>True</div><div><b>&lt;=</b> menor o igual<code>4 &lt;= 3</code>False</div>
+    </div>
+    <div class="warn" style="margin-top:0"><h3>Ojo: = no es lo mismo que ==</h3><p style="margin:0"><code>edad = 18</code> <strong>guarda</strong> un valor. <code>edad == 18</code> <strong>pregunta</strong> si son iguales. Confundirlos es un error clásico.</p></div>
+    <h3 style="margin-top:28px">Desafío: ¿True o False?</h3>
+    <div class="quiz" id="cmpq"></div>
+    <div class="fb" id="cmpfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="d-elif">
+  <div class="wrap">
+    <h2>Más de dos caminos: elif</h2>
+    <p>Con <code>elif</code> ("si no, si…") encadenás varias condiciones. Python las revisa <strong>de arriba hacia abajo</strong> y entra en la <strong>primera</strong> que sea verdadera; las demás las saltea. Mové la nota:</p>
+    <div class="counter"><span>nota =</span><b id="nval">7</b></div>
+    <input type="range" class="rng" id="nrng" min="1" max="10" step="1" value="7" aria-label="Nota" style="max-width:620px">
+    <div class="ladder" id="ladder"></div>
+    <div class="two" style="margin-top:28px">
+      <div class="card"><div class="k">Los dos puntos</div><p>Toda línea con <code>if</code>, <code>elif</code> o <code>else</code> termina en <code>:</code></p></div>
+      <div class="card"><div class="k">La sangría</div><p>Lo que va "adentro" del if se escribe con 4 espacios adelante. Así Python sabe qué parte depende de la condición.</p></div>
+      <div class="card"><div class="k">and, or, not</div><p><code>edad &gt;= 13 and edad &lt;= 17</code>: las dos tienen que cumplirse. <code>or</code>: alcanza con una. <code>not</code>: da vuelta el resultado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="d-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Ejecutalo varias veces con distintas temperaturas para pasar por los tres caminos.</p>
+    <div class="ed" data-k="d_play"><div class="edbar"><span>clima.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:210px">temp = float(input("¿Qué temperatura hace? "))
+
+if temp >= 28:
+    print("Hace calor: llevá agua")
+elif temp >= 15:
+    print("Está lindo: una remera alcanza")
+else:
+    print("Hace frío: llevá campera")
+
+print("¡Que tengas buen día!")</textarea><pre class="out" aria-live="polite"></pre></div>
+    <p>La última línea no tiene sangría: está <strong>afuera</strong> del if, así que se ejecuta siempre.</p>
+  </div>
+</section>
+
+<section id="d-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="d_e1">
+      <h3><span class="n">1.</span> ¿Par o impar? <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí un número entero y mostrá si es par o impar. Pista: un número es par si el resto de dividirlo por 2 es cero (<code>numero % 2 == 0</code>).</p>
+      <div class="ed" data-k="d_e1"><div class="edbar"><span>par.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:150px">numero = int(input("Escribí un número: "))
+# Decidí si es par o impar
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="d_e2">
+      <h3><span class="n">2.</span> ¿Cuál es mayor? <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí dos números y mostrá cuál es el mayor. Si son iguales, decilo.</p>
+      <div class="ed" data-k="d_e2"><div class="edbar"><span>mayor.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:150px"># Pedí dos números y mostrá el mayor
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="d_e3">
+      <h3><span class="n">3.</span> Precio de la entrada <span class="done">· ✓ Hecho</span></h3>
+      <p>En un cine la entrada cuesta <strong>2000</strong> para menores de 12, <strong>2500</strong> para mayores de 65 (desde 65 inclusive) y <strong>5000</strong> para el resto. Pedí la edad y mostrá el precio. Usá <code>if</code>, <code>elif</code> y <code>else</code>.</p>
+      <div class="ed" data-k="d_e3"><div class="edbar"><span>cine.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:150px">edad = int(input("¿Qué edad tenés? "))
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-5">Seguir con la Clase 5: Bucles →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-5" hidden>
+<section class="hero" id="b-torre">
+  <div class="wrap">
+    <h1>Bucles: <b>repetir sin repetirte</b></h1>
+    <p class="lead">Si tuvieras que mostrar 100 números, no escribirías 100 <code>print</code>. Un bucle repite un bloque de código las veces que haga falta. Construí la torre con un bucle:</p>
+    <div class="game">
+      <div class="stage" id="stage5">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="lv" id="btabs"><button data-b="0" aria-pressed="true">for</button><button data-b="1" aria-pressed="false">while</button></div>
+        <div class="lines" id="bcode" style="font-size:13px"></div>
+        <label for="brng" class="prom" id="blab" style="display:block"></label>
+        <input type="range" class="rng" id="brng" min="1" max="10" value="5">
+        <div class="counter"><span id="bvar">i =</span><b id="bcnt">–</b><span id="bcond" style="color:var(--mute);font-size:14px"></span></div>
+        <div class="acts"><button class="main" id="brun">▶ Ejecutar bucle</button></div>
+        <div class="msg" id="bmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="b-range">
+  <div class="wrap">
+    <h2>for y range(): repetir un número de veces</h2>
+    <p class="big"><b>for i in range(5):</b> repite 5 veces, y en cada vuelta <b>i</b> vale 0, 1, 2, 3 y 4.</p>
+    <p>Fijate que empieza en 0 y <strong>no incluye</strong> el último número. Podés darle inicio, fin y paso. Probá cambiar los valores (por ejemplo, un paso de 2 o de -1):</p>
+    <div class="rgin"><div><label for="ra">inicio</label><input id="ra" type="number" value="0" inputmode="numeric"></div><div><label for="rb">fin</label><input id="rb" type="number" value="5" inputmode="numeric"></div><div><label for="rc">paso</label><input id="rc" type="number" value="1" inputmode="numeric"></div></div>
+    <pre class="code" id="rcode" style="margin:14px 0 0"></pre>
+    <div class="nums" id="rnums"></div>
+    <p class="fb" id="rfb" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="b-while">
+  <div class="wrap">
+    <h2>while: repetir mientras algo sea cierto</h2>
+    <p><code>while</code> repite mientras la condición sea <code>True</code>. Antes de cada vuelta vuelve a preguntar. Seguí la cuenta regresiva paso a paso:</p>
+    <div class="tr">
+      <div class="lines" id="wlines"></div>
+      <div class="mem"><h3>Memoria</h3><div id="wmem"></div><h3>Pantalla</h3><pre class="out" id="wout" style="border:0;padding:4px 0"></pre></div>
+    </div>
+    <p class="note" id="wnote" aria-live="polite">Todavía no se ejecutó ninguna línea.</p>
+    <div class="acts" style="max-width:420px"><button class="main" id="wnext">Siguiente paso ▶</button><button id="wreset">Reiniciar</button></div>
+    <div class="warn"><h3>Cuidado con el bucle infinito</h3><p style="margin:0">Si te olvidás de <code>n = n - 1</code>, <code>n</code> vale 3 para siempre y el bucle nunca termina. Acá el editor lo corta solo a los pocos segundos; en tu compu tendrías que cerrarlo a mano.</p></div>
+  </div>
+</section>
+
+<section id="b-acum">
+  <div class="wrap">
+    <h2>Contadores y acumuladores</h2>
+    <p>Dos patrones que vas a usar siempre: una variable que <strong>cuenta</strong> (suma 1 en cada vuelta) y otra que <strong>acumula</strong> (va sumando valores). Las dos empiezan en 0 antes del bucle.</p>
+<pre class="code">suma = 0                  <span class="kw"># el acumulador empieza vacío</span>
+for numero in range(1, 6):
+    suma = suma + numero  <span class="kw"># 0+1, 1+2, 3+3, 6+4, 10+5</span>
+print(suma)               <span class="kw"># 15</span></pre>
+  </div>
+</section>
+
+<section id="b-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Este programa muestra la tabla del número que elijas. Probá cambiar <code>range(1, 11)</code> por <code>range(1, 21)</code>.</p>
+    <div class="ed" data-k="b_play"><div class="edbar"><span>tabla.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:130px">n = int(input("¿Qué tabla querés ver? "))
+
+for i in range(1, 11):
+    print(f"{n} x {i} = {n * i}")</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="b-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="b_e1">
+      <h3><span class="n">1.</span> Del 1 al 10 <span class="done">· ✓ Hecho</span></h3>
+      <p>Mostrá los números del 1 al 10, uno por línea, usando un bucle (no diez <code>print</code>).</p>
+      <div class="ed" data-k="b_e1"><div class="edbar"><span>contar.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:120px"># Mostrá del 1 al 10 con un bucle
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="b_e2">
+      <h3><span class="n">2.</span> Cuenta regresiva <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí un número y hacé una cuenta regresiva desde ese número hasta 1 con <code>while</code>. Al final mostrá <em>¡Despegue!</em></p>
+      <div class="ed" data-k="b_e2"><div class="edbar"><span>cohete.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:150px">n = int(input("¿Desde qué número cuento? "))
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="b_e3">
+      <h3><span class="n">3.</span> La suma del 1 al 100 <span class="done">· ✓ Hecho</span></h3>
+      <p>Calculá cuánto da 1 + 2 + 3 + … + 100 con un acumulador, y mostrá el resultado.</p>
+      <div class="ed" data-k="b_e3"><div class="edbar"><span>suma.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:130px">suma = 0
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-6">Seguir con la Clase 6: Listas →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-6" hidden>
+<section class="hero" id="l-estante">
+  <div class="wrap">
+    <h1>Listas: <b>muchos valores</b> en una sola variable</h1>
+    <p class="lead">Una variable guarda un valor. Una <strong>lista</strong> guarda muchos, en orden, cada uno en una posición numerada. Probá las operaciones y mirá el código que se genera:</p>
+    <div class="game">
+      <div class="stage" id="stage6">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="asg" style="grid-template-columns:minmax(0,1fr) 90px"><label for="lval">Valor</label><input id="lval" value="kiwi" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="lidx" type="number" value="0" inputmode="numeric" aria-label="Posición"></div>
+        <div class="chips" id="lops" style="margin-top:12px">
+          <button data-o="append">append(valor)</button><button data-o="set">lista[pos] = valor</button><button data-o="pop">pop()</button><button data-o="remove">remove(valor)</button><button data-o="sort">sort()</button>
+        </div>
+        <div class="counter"><span>len(frutas) =</span><b id="llen">3</b></div>
+        <pre class="code" id="lcode" style="margin:0;max-height:200px;overflow:auto;font-size:13px"></pre>
+        <div class="msg" id="lmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="l-indices">
+  <div class="wrap">
+    <h2>Índices: la posición de cada elemento</h2>
+    <p class="big">Las posiciones <b>empiezan en 0</b>. El primero es <b>[0]</b> y el último es <b>[-1]</b>.</p>
+<pre class="code" style="margin-top:18px">frutas = ["manzana", "banana", "pera", "uva"]
+<span class="kw">#            0          1        2       3</span>
+<span class="kw">#           -4         -3       -2      -1</span></pre>
+    <h3>Desafío: ¿qué devuelve cada expresión?</h3>
+    <div class="quiz" id="idxq"></div>
+    <div class="fb" id="idxfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="l-recorrer">
+  <div class="wrap">
+    <h2>Recorrer una lista con for</h2>
+    <p>Con <code>for</code> pasás por cada elemento de la lista, uno por vez. En cada vuelta, la variable <code>fruta</code> toma el valor del siguiente elemento.</p>
+<pre class="code">for fruta in frutas:
+    print("Me gusta la", fruta)</pre>
+    <div class="nums" id="fchips"></div>
+    <div class="counter"><span>fruta =</span><b id="fvar" style="font-size:28px">–</b></div>
+    <pre class="out" id="fout" style="max-width:620px;border:1px solid var(--line);border-radius:14px;background:#120a16"></pre>
+    <div class="acts" style="max-width:300px"><button class="main" id="frun">▶ Ejecutar el for</button></div>
+    <div class="ops" style="margin-top:28px">
+      <div><b>len()</b> cuántos hay<code>len(frutas)</code>da 4</div>
+      <div><b>in</b> ¿está?<code>"uva" in frutas</code>da True</div>
+      <div><b>sum()</b> suma todo<code>sum([2, 3, 5])</code>da 10</div>
+      <div><b>max() min()</b> extremos<code>max([2, 9, 5])</code>da 9</div>
+    </div>
+  </div>
+</section>
+
+<section id="l-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Agregá productos a la lista y volvé a ejecutar.</p>
+    <div class="ed" data-k="l_play"><div class="edbar"><span>compras.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:230px">compras = ["yerba", "pan", "leche"]
+compras.append("bizcochitos")
+
+print("Tengo que comprar", len(compras), "cosas:")
+for producto in compras:
+    print("-", producto)
+
+if "yerba" in compras:
+    print("¡Que no falte el mate!")
+
+precios = [3500, 1800, 1500, 2200]
+print("Total:", sum(precios))</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="l-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="l_e1">
+      <h3><span class="n">1.</span> Tus comidas favoritas <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá una lista con al menos 3 comidas que te gusten y mostrá cada una en una línea usando <code>for</code>.</p>
+      <div class="ed" data-k="l_e1"><div class="edbar"><span>comidas.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:120px">comidas =
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="l_e2">
+      <h3><span class="n">2.</span> El promedio <span class="done">· ✓ Hecho</span></h3>
+      <p>Calculá y mostrá el promedio de las notas. Pista: el promedio es la suma dividida por la cantidad.</p>
+      <div class="ed" data-k="l_e2"><div class="edbar"><span>promedio.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:120px">notas = [7, 9, 4, 10, 6]
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="l_e3">
+      <h3><span class="n">3.</span> Lista de compras interactiva <span class="done">· ✓ Hecho</span></h3>
+      <p>Empezá con una lista vacía. Con un bucle, pedí 3 productos y agregalos con <code>append</code>. Al final mostrá la lista completa.</p>
+      <div class="ed" data-k="l_e3"><div class="edbar"><span>lista.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:150px">compras = []
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-7">Seguir con la Clase 7: Funciones →</a>
+  </div>
+</section>
+</main>
+
+
+<main class="lesson" id="clase-7" hidden>
+<section class="hero" id="f-fabrica">
+  <div class="wrap">
+    <h1>Funciones: <b>tus propias instrucciones</b></h1>
+    <p class="lead">Ya usaste funciones de Python como <code>print()</code>, <code>len()</code> o <code>input()</code>. Ahora vas a crear las tuyas: un bloque de código con nombre que recibe datos, hace algo y <strong>devuelve</strong> un resultado. Llamá a la función y mirá cómo construye la figura:</p>
+    <div class="game">
+      <div class="stage" id="stage7">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="lv" id="ftabs"><button data-f="0" aria-pressed="true">area(base, altura)</button><button data-f="1" aria-pressed="false">volumen(lado)</button></div>
+        <div class="lines" id="fcode" style="font-size:13px"></div>
+        <div class="two-in" style="margin-top:12px"><div><label for="fa" id="fal">base</label><input id="fa" type="number" min="1" max="8" value="3" inputmode="numeric"></div><div id="fbw"><label for="fb">altura</label><input id="fb" type="number" min="1" max="8" value="4" inputmode="numeric"></div></div>
+        <div class="acts"><button class="main" id="frun2">Llamar a la función</button></div>
+        <div class="msg" id="fmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="f-anatomia">
+  <div class="wrap">
+    <h2>Cómo se escribe una función</h2>
+<pre class="code" style="margin-top:8px">def area(base, altura):
+    resultado = base * altura
+    return resultado
+
+print(area(3, 4))   <span class="kw"># 12</span></pre>
+    <div class="anat">
+      <div><code>def</code><span>"definir": avisa que empieza una función nueva.</span></div>
+      <div><code>area</code><span>el nombre, con las mismas reglas que las variables.</span></div>
+      <div><code>(base, altura)</code><span>los <strong>parámetros</strong>: cajas que se llenan con los datos que le pasás al llamarla.</span></div>
+      <div><code>:</code> y sangría<span>como en if y for: lo que tiene 4 espacios es el cuerpo de la función.</span></div>
+      <div><code>return</code><span>devuelve el resultado a quien la llamó, y la función termina ahí.</span></div>
+      <div><code>area(3, 4)</code><span>la <strong>llamada</strong>: recién acá se ejecuta. 3 y 4 son los <strong>argumentos</strong>.</span></div>
+    </div>
+    <p style="margin-top:20px">¿Para qué sirven? Para <strong>no repetir código</strong>: lo escribís una vez y lo usás cuantas veces quieras. Y para ordenar: un programa grande se arma con funciones chicas, cada una con un trabajo claro.</p>
+  </div>
+</section>
+
+<section id="f-return">
+  <div class="wrap">
+    <h2>print no es lo mismo que return</h2>
+    <p class="big"><b>print</b> muestra algo en pantalla. <b>return</b> devuelve un valor para que el programa lo siga usando.</p>
+    <p>Es la confusión más común con funciones. Respondé:</p>
+    <div class="quiz" id="retq"></div>
+    <div class="fb" id="retfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="f-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Una función con un valor por defecto: si no le pasás el segundo argumento, usa 21%.</p>
+    <div class="ed" data-k="f_play"><div class="edbar"><span>precios.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:230px">def con_impuesto(precio, porcentaje=21):
+    return precio + precio * porcentaje / 100
+
+def mostrar(producto, precio):
+    print(f"{producto}: ${precio:.2f}")
+
+mostrar("Auriculares", con_impuesto(10000))
+mostrar("Libro", con_impuesto(8000, 0))
+mostrar("Celular", con_impuesto(300000))</textarea><pre class="out" aria-live="polite"></pre></div>
+    <p><code>{precio:.2f}</code> muestra el número con 2 decimales.</p>
+  </div>
+</section>
+
+<section id="f-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="f_e1">
+      <h3><span class="n">1.</span> Una función que saluda <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá una función <code>saludar(nombre)</code> que muestre "Hola, " seguido del nombre. Llamala al menos dos veces con nombres distintos.</p>
+      <div class="ed" data-k="f_e1"><div class="edbar"><span>saludar.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:140px">def saludar(nombre):
+    # completá acá
+
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="f_e2">
+      <h3><span class="n">2.</span> ¿Es par? <span class="done">· ✓ Hecho</span></h3>
+      <p>Completá la función para que <strong>devuelva</strong> <code>True</code> si el número es par y <code>False</code> si no. No cambies los print.</p>
+      <div class="ed" data-k="f_e2"><div class="edbar"><span>es_par.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:160px">def es_par(numero):
+    # devolvé True o False con return
+
+
+print(es_par(4))    # tiene que mostrar True
+print(es_par(7))    # tiene que mostrar False</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="f_e3">
+      <h3><span class="n">3.</span> Promedio reutilizable <span class="done">· ✓ Hecho</span></h3>
+      <p>Escribí <code>promedio(lista)</code> que devuelva el promedio de cualquier lista de números. Así la usás con distintas listas sin repetir la cuenta.</p>
+      <div class="ed" data-k="f_e3"><div class="edbar"><span>promedio.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:150px"># Escribí la función promedio acá
+
+
+print(promedio([7, 9, 4, 10, 6]))   # 7.2
+print(promedio([10, 8]))            # 9.0</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-8">Seguir con la Clase 8: Textos y diccionarios →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-8" hidden>
+<section class="hero" id="t-letras">
+  <div class="wrap">
+    <h1>Textos por dentro y <b>diccionarios</b></h1>
+    <p class="lead">Un texto es una fila de letras, cada una con su posición, igual que una lista. Escribí una palabra y transformala con los métodos de Python:</p>
+    <div class="game">
+      <div class="stage" id="stage8">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="asg" style="grid-template-columns:minmax(0,1fr)"><label for="tw">texto</label><input id="tw" value="programar" maxlength="12" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div class="chips" id="tops" style="margin-top:12px"><button data-t="upper">.upper()</button><button data-t="lower">.lower()</button><button data-t="rev">[::-1]</button><button data-t="slice">[inicio:fin]</button><button data-t="count">.count(letra)</button></div>
+        <div class="two-in" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))"><div><label for="ta">inicio</label><input id="ta" type="number" value="0" inputmode="numeric"></div><div><label for="tb">fin</label><input id="tb" type="number" value="3" inputmode="numeric"></div><div><label for="tlet">letra</label><input id="tlet" value="r" maxlength="1" autocapitalize="off"></div></div>
+        <div class="counter"><span>len(texto) =</span><b id="tlen">9</b></div>
+        <pre class="code" id="tcode" style="margin:0;font-size:13px;max-height:170px;overflow:auto"></pre>
+        <div class="msg" id="tmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="t-metodos">
+  <div class="wrap">
+    <h2>Herramientas para trabajar con texto</h2>
+    <div class="ops">
+      <div><b>.strip()</b> saca espacios<code>" hola ".strip()</code>da "hola"</div>
+      <div><b>.replace()</b> reemplaza<code>"mate".replace("m","p")</code>da "pate"</div>
+      <div><b>.split()</b> corta en lista<code>"a b c".split()</code>da ["a","b","c"]</div>
+      <div><b>in</b> ¿contiene?<code>"py" in "python"</code>da True</div>
+      <div><b>.capitalize()</b> primera mayúscula<code>"ana".capitalize()</code>da "Ana"</div>
+      <div><b>for letra in</b> recorre<code>for l in "hola":</code>una letra por vuelta</div>
+    </div>
+    <p>Truco útil: cuando pidas un dato con <code>input()</code>, usá <code>input().strip().lower()</code> para que "  SI " y "si" se traten igual.</p>
+  </div>
+</section>
+
+<section id="t-dic">
+  <div class="wrap">
+    <h2>Diccionarios: buscar por nombre, no por posición</h2>
+    <p class="big">Un diccionario guarda pares <b>clave → valor</b>, como una agenda: buscás por la clave y obtenés el valor.</p>
+    <p>En una lista buscás por posición (<code>[0]</code>, <code>[1]</code>). En un diccionario, por clave: <code>precios["pan"]</code>. Probá las tres operaciones:</p>
+    <div class="two-in" style="max-width:520px"><div><label for="dk">clave</label><input id="dk" value="queso" autocapitalize="off" autocorrect="off" spellcheck="false"></div><div><label for="dv">valor</label><input id="dv" value="4200" autocapitalize="off" autocorrect="off" spellcheck="false"></div></div>
+    <div class="chips" id="dops" style="margin-top:12px"><button data-d="set">precios[clave] = valor</button><button data-d="get">precios[clave]</button><button data-d="del">del precios[clave]</button></div>
+    <div class="dict" id="dview"></div>
+    <pre class="code" id="dcode2" style="font-size:14px"></pre>
+    <div class="msg" id="dmsg2" aria-live="polite"></div>
+    <p style="margin-top:20px">Para recorrer un diccionario:</p>
+<pre class="code">for producto, precio in precios.items():
+    print(producto, "cuesta", precio)</pre>
+  </div>
+</section>
+
+<section id="t-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <div class="ed" data-k="t_play"><div class="edbar"><span>agenda.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:250px">frase = "  Aprender a programar es practicar  "
+limpia = frase.strip()
+print(limpia.upper())
+print("Palabras:", len(limpia.split()))
+
+edades = {"Ana": 20, "Luz": 17, "Tomás": 25}
+edades["Juan"] = 30
+
+for nombre, edad in edades.items():
+    if edad >= 18:
+        print(nombre, "es mayor de edad")
+
+print("¿Está Luz?", "Luz" in edades)</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="t-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="t_e1">
+      <h3><span class="n">1.</span> Contador de vocales <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí una palabra y mostrá cuántas vocales tiene. Pista: recorré la palabra con <code>for</code> y usá <code>if letra in "aeiou":</code></p>
+      <div class="ed" data-k="t_e1"><div class="edbar"><span>vocales.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:140px">palabra = input("Escribí una palabra: ").lower()
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="t_e2">
+      <h3><span class="n">2.</span> ¿Es palíndromo? <span class="done">· ✓ Hecho</span></h3>
+      <p>Un palíndromo se lee igual al derecho y al revés, como "neuquen" o "reconocer". Pedí una palabra, mostrala invertida y decí si es palíndromo o no.</p>
+      <div class="ed" data-k="t_e2"><div class="edbar"><span>palindromo.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:140px">palabra = input("Escribí una palabra: ").strip().lower()
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="t_e3">
+      <h3><span class="n">3.</span> Consulta de precios <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí el nombre de un producto. Si está en el diccionario, mostrá su precio; si no, mostrá "No tenemos ese producto". Usá <code>in</code> para no provocar un error.</p>
+      <div class="ed" data-k="t_e3"><div class="edbar"><span>almacen.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:150px">precios = {"pan": 1800, "leche": 1500, "yerba": 3500, "queso": 4200}
+producto = input("¿Qué producto buscás? ").strip().lower()
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-9">Seguir con la Clase 9: Manejo de errores →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-9" hidden>
+<section class="hero" id="e-red">
+  <div class="wrap">
+    <h1>Errores: <b>atajarlos</b> antes de que rompan todo</h1>
+    <p class="lead">Si alguien escribe "hola" donde esperabas un número, el programa se corta. Con <code>try</code> y <code>except</code> le ponés una red de seguridad: intentás algo y, si falla, decidís qué hacer. Probá con un número y con una palabra, con y sin red:</p>
+    <div class="game">
+      <div class="stage" id="stage9">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="lv" id="etabs"><button data-e="0" aria-pressed="true">Sin try/except</button><button data-e="1" aria-pressed="false">Con try/except</button></div>
+        <div class="lines" id="ecode" style="font-size:13px"></div>
+        <p class="prom">La pregunta: Número:</p>
+        <div class="mline asg" style="display:flex;margin:0"><input id="ein" value="hola" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lo que escribe la persona"><button class="main" id="esend">Probar</button></div>
+        <pre class="out" id="eout" style="border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#120a16"></pre>
+        <div class="msg" id="emsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="e-tipos">
+  <div class="wrap">
+    <h2>Los errores más comunes</h2>
+    <p>El nombre del error te dice qué pasó. Siempre leé la <strong>última línea</strong> del mensaje: ahí está el tipo de error y la explicación. ¿Qué error da cada línea?</p>
+    <div class="quiz" id="errq"></div>
+    <div class="fb" id="errfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="e-try">
+  <div class="wrap">
+    <h2>try / except, paso a paso</h2>
+<pre class="code" style="margin-top:8px">try:
+    edad = int(input("Edad: "))       <span class="kw"># intentá esto…</span>
+    print("El año que viene:", edad + 1)
+except ValueError:
+    print("Eso no es un número")      <span class="kw"># …y si da ValueError, hacé esto</span>
+print("El programa sigue")</pre>
+    <div class="two">
+      <div class="card"><div class="k">try</div><p>El código que podría fallar. Si una línea falla, salta directo al except: las líneas que siguen dentro del try no se ejecutan.</p></div>
+      <div class="card"><div class="k">except NombreDelError</div><p>Qué hacer si falla. Conviene nombrar el error que esperás (ValueError, ZeroDivisionError…) para no esconder otros problemas.</p></div>
+      <div class="card"><div class="k">Pedir hasta que esté bien</div><p>Combinado con <code>while True</code> y <code>break</code>, podés volver a preguntar hasta recibir un dato válido. Lo hacés en el ejercicio 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="e-detective">
+  <div class="wrap">
+    <h2>Detective de errores</h2>
+    <p>Cada programa tiene una línea con un error. Tocá la línea que falla.</p>
+    <p class="prom" id="bugn" style="margin-top:0"></p>
+    <div class="bug" id="bugl"></div>
+    <div class="fb" id="bugfb" aria-live="polite"></div>
+    <div class="acts" style="max-width:300px"><button class="main" id="bugnext" hidden>Siguiente programa →</button></div>
+  </div>
+</section>
+
+<section id="e-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Probá dividir por 0 y escribir letras: el programa nunca se rompe.</p>
+    <div class="ed" data-k="e_play"><div class="edbar"><span>division.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:230px">try:
+    a = float(input("Primer número: "))
+    b = float(input("Segundo número: "))
+    print("Resultado:", a / b)
+except ValueError:
+    print("Tenés que escribir números")
+except ZeroDivisionError:
+    print("No se puede dividir por cero")
+
+print("Gracias por usar la calculadora")</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="e-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="e_e1">
+      <h3><span class="n">1.</span> El doble a prueba de errores <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí un número y mostrá el doble. Si la persona escribe algo que no es un número, mostrá un aviso en lugar de que el programa se rompa. Probalo con una palabra.</p>
+      <div class="ed" data-k="e_e1"><div class="edbar"><span>doble.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:140px">numero = int(input("Escribí un número: "))
+print("El doble es", numero * 2)</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="e_e2">
+      <h3><span class="n">2.</span> División segura <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí dos números y mostrá la división. Si el segundo es 0, mostrá "No se puede dividir por cero".</p>
+      <div class="ed" data-k="e_e2"><div class="edbar"><span>dividir.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:150px"># Pedí dos números y dividilos sin que el programa se rompa
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="e_e3">
+      <h3><span class="n">3.</span> Preguntar hasta que esté bien <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí la edad. Si no es un número, avisá y volvé a preguntar, hasta que sea válida. Después mostrala. Para probarlo, escribí primero una palabra.</p>
+      <div class="ed" data-k="e_e3"><div class="edbar"><span>validar.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:190px">while True:
+    # intentá convertir la edad; si funciona, salí con break
+    # si da ValueError, avisá
+    pass
+
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-10">Seguir con la Clase 10: Archivos y librerías →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-10" hidden>
+<section class="hero" id="a-disco">
+  <div class="wrap">
+    <h1>Archivos: <b>que tus datos no se pierdan</b></h1>
+    <p class="lead">Cuando un programa termina, sus variables desaparecen. Para guardar datos de verdad (un récord, una agenda, notas) hay que escribirlos en un <strong>archivo</strong>. Probá escribir en <code>diario.txt</code> con los tres modos y mirá qué pasa con la hoja:</p>
+    <div class="game">
+      <div class="stage" id="stage10b">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="asg" style="grid-template-columns:minmax(0,1fr)"><label for="aline">Texto para escribir</label><input id="aline" value="Hoy aprendí a usar archivos" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div class="chips" id="aops" style="margin-top:12px"><button data-a="w">modo "w" (escribir)</button><button data-a="a">modo "a" (agregar)</button><button data-a="r">modo "r" (leer)</button></div>
+        <pre class="code" id="acode" style="margin:12px 0 0;font-size:13px"></pre>
+        <pre class="out" id="aout" style="border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#120a16;max-height:140px;overflow:auto"></pre>
+        <div class="msg" id="amsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="a-modos">
+  <div class="wrap">
+    <h2>Abrir, usar y cerrar</h2>
+<pre class="code" style="margin-top:8px">with open("diario.txt", "a") as f:   <span class="kw"># abrí el archivo y llamalo f</span>
+    f.write("Una línea nueva\n")      <span class="kw"># \n = salto de línea</span>
+<span class="kw"># al salir del with, el archivo se cierra solo</span></pre>
+    <div class="ops">
+      <div><b>"r"</b> leer<code>open(nombre)</code>es el modo si no ponés nada. Si no existe: FileNotFoundError</div>
+      <div><b>"w"</b> escribir<code>open(nombre, "w")</code>crea el archivo o <strong>borra todo</strong> lo que tenía</div>
+      <div><b>"a"</b> agregar<code>open(nombre, "a")</code>escribe al final, sin borrar nada</div>
+    </div>
+    <div class="two" style="margin-top:0">
+      <div class="card"><div class="k">Leer todo de una vez</div><p><code>texto = f.read()</code> trae el archivo entero como un solo texto.</p></div>
+      <div class="card"><div class="k">Leer línea por línea</div><p><code>for linea in f:</code> recorre el archivo como si fuera una lista de líneas. Usá <code>linea.strip()</code> para sacar el salto de línea del final.</p></div>
+      <div class="card"><div class="k">Solo texto</div><p><code>write</code> recibe texto. Para guardar un número, convertilo: <code>f.write(str(puntos))</code>. Al leerlo, volvé a convertir con <code>int()</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="a-csv">
+  <div class="wrap">
+    <h2>CSV: tablas en un archivo de texto</h2>
+    <p>Un archivo <strong>CSV</strong> guarda una tabla: cada línea es una fila y las columnas se separan con comas. Se abre con Excel o Google Sheets, y con Python lo leés cortando cada línea con <code>split(",")</code>:</p>
+    <div class="two" style="margin-top:0">
+<pre class="code" style="margin:0"><span class="kw"># notas.csv</span>
+Ana,8
+Luz,6
+Tomás,9</pre>
+<pre class="code" style="margin:0">with open("notas.csv") as f:
+    for linea in f:
+        nombre, nota = linea.strip().split(",")
+        print(nombre, "sacó", int(nota))</pre>
+    </div>
+    <p><code>nombre, nota = ...</code> guarda cada parte de la lista en su propia variable. En tu compu, Python además trae el módulo <code>csv</code>, que resuelve casos difíciles como textos que tienen comas adentro.</p>
+  </div>
+</section>
+
+<section id="a-libs">
+  <div class="wrap">
+    <h2>Librerías: código que ya escribió otra persona</h2>
+    <p class="big">Python trae <b>módulos</b> listos para usar. Los traés con <b>import</b> y usás sus funciones con un punto.</p>
+<pre class="code" style="margin-top:18px">import math, random, datetime
+
+print(math.sqrt(81))                 <span class="kw"># 9.0  (raíz cuadrada)</span>
+print(round(math.pi, 2))             <span class="kw"># 3.14</span>
+print(random.choice(["piedra", "papel", "tijera"]))
+print(datetime.date.today())         <span class="kw"># la fecha de hoy</span></pre>
+    <p>Además de los que vienen con Python, hay miles de librerías que se instalan con <code>pip install</code> (lo viste en la Clase 0): <code>requests</code> para internet, <code>pandas</code> para datos, <code>pygame</code> para juegos. Esas funcionan en tu compu, no en este editor del navegador.</p>
+    <h3>Desafío: ¿de qué módulo es cada función?</h3>
+    <div class="quiz" id="modq"></div>
+    <div class="fb" id="modfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="a-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Ejecutalo dos veces: como usa el modo "a", las compras se acumulan. Los archivos quedan guardados en este navegador.</p>
+    <div class="ed" data-k="a_play"><div class="edbar"><span>compras.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:250px">import datetime
+
+producto = input("¿Qué compraste? ")
+precio = float(input("¿Cuánto salió? "))
+
+with open("gastos.csv", "a") as f:
+    f.write(f"{datetime.date.today()},{producto},{precio}\n")
+
+total = 0
+with open("gastos.csv") as f:
+    for linea in f:
+        fecha, prod, monto = linea.strip().split(",")
+        total += float(monto)
+
+print(f"Llevás gastado ${total:.2f}")</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="a-archivos">
+  <div class="wrap">
+    <h2>Tus archivos</h2>
+    <p>Estos son los archivos que crearon tus programas en este navegador. En tu compu aparecerían en la carpeta del proyecto, al lado del <code>.py</code>.</p>
+    <div class="files" id="afiles"></div>
+  </div>
+</section>
+
+<section id="a-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="a_e1">
+      <h3><span class="n">1.</span> Diario personal <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí una frase y <strong>agregala</strong> al final de <code>diario.txt</code>. Después mostrá todo el diario. Ejecutalo dos veces: lo anterior tiene que seguir ahí.</p>
+      <div class="ed" data-k="a_e1"><div class="edbar"><span>diario.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:150px">frase = input("¿Qué pasó hoy? ")
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="a_e2">
+      <h3><span class="n">2.</span> Promedio desde un CSV <span class="done">· ✓ Hecho</span></h3>
+      <p>El primer bloque crea <code>notas.csv</code>. Leelo, separá cada línea con <code>split(",")</code> y mostrá el promedio de las notas.</p>
+      <div class="ed" data-k="a_e2"><div class="edbar"><span>notas.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:200px"># Este bloque crea el archivo (no lo cambies)
+with open("notas.csv", "w") as f:
+    f.write("Ana,8\nLuz,6\nTomás,9\nJuan,4\n")
+
+# Leé notas.csv y mostrá el promedio
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="a_e3">
+      <h3><span class="n">3.</span> Área de un círculo <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí el radio y mostrá el área del círculo (<code>π × radio²</code>) usando <code>math.pi</code>, redondeada a 2 decimales con <code>round(numero, 2)</code>.</p>
+      <div class="ed" data-k="a_e3"><div class="edbar"><span>circulo.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:130px">import math
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-11">Seguir con la Clase 11: Proyecto integrador →</a>
+  </div>
+</section>
+</main>
+
+<main class="lesson" id="clase-11" hidden>
+<section class="hero" id="p-juego">
+  <div class="wrap">
+    <h1>Proyecto integrador: <b>adiviná el número</b></h1>
+    <p class="lead">La computadora piensa un número del 1 al 100 y vos tenés que adivinarlo. Primero jugalo; después lo vas a programar vos, usando todo lo que aprendiste. Cada intento que hacés descarta una parte de la recta:</p>
+    <div class="game">
+      <div class="stage" id="stage10">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <p class="mission" style="min-height:0">Estoy pensando un número del 1 al 100.</p>
+        <div class="mline asg" style="display:flex;margin:0"><input id="gin" type="number" min="1" max="100" inputmode="numeric" placeholder="Tu intento" aria-label="Tu intento"><button class="main" id="gsend">Probar</button></div>
+        <div class="counter"><span>intentos =</span><b id="gcnt">0</b></div>
+        <div class="nums" id="ghist" aria-label="Tus intentos"></div>
+        <div class="msg" id="gmsg" aria-live="polite"></div>
+        <div class="acts"><button id="gnew">Nuevo juego</button></div>
+        <p style="font-size:14px;color:var(--dusk);margin:12px 0 0">Estrategia: probá siempre el número del medio de lo que queda. Así nunca necesitás más de 7 intentos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p-plan">
+  <div class="wrap">
+    <h2>Primero, el plan</h2>
+    <p>Los programadores no empiezan escribiendo código: primero piensan los pasos. Ordená el algoritmo del juego:</p>
+    <ol class="order" id="porder"></ol>
+    <button class="main" id="pchk">Comprobar orden</button>
+    <div class="fb" id="pfb" aria-live="polite"></div>
+    <div class="two" style="margin-top:28px">
+      <div class="card"><div class="k">Clase 3 · input</div><p>Pedir cada intento.</p></div>
+      <div class="card"><div class="k">Clase 4 · if / elif</div><p>Decir si es más alto o más bajo.</p></div>
+      <div class="card"><div class="k">Clase 5 · while</div><p>Repetir hasta acertar, contando intentos.</p></div>
+      <div class="card"><div class="k">Clases 6, 7 y 9</div><p>Guardar el historial en una lista, ordenar con una función y atajar errores.</p></div>
+    </div>
+    <p style="margin-top:16px">Nuevo: <code>import random</code> trae herramientas de azar, y <code>random.randint(1, 100)</code> elige un entero al azar entre 1 y 100 (los dos incluidos).</p>
+  </div>
+</section>
+
+<section id="p-construir">
+  <div class="wrap">
+    <h2>Construilo en 4 etapas</h2>
+    <p>Cada etapa agrega algo a la anterior. Así se programa en la vida real: una versión simple que funciona, y después se mejora.</p>
+    <div class="ex" data-ck="p_e1">
+      <h3><span class="n">Etapa 1.</span> Un solo intento <span class="done">· ✓ Hecho</span></h3>
+      <p>Pedí un intento y decí si el número secreto es más alto, más bajo o si acertó.</p>
+      <div class="ed" data-k="p_e1"><div class="edbar"><span>adivina_1.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de la etapa 1" style="min-height:190px">import random
+
+secreto = random.randint(1, 100)
+intento = int(input("Adiviná el número (1 a 100): "))
+
+# Decí si el secreto es más alto, más bajo o si acertó
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="p_e2">
+      <h3><span class="n">Etapa 2.</span> Jugar hasta ganar <span class="done">· ✓ Hecho</span></h3>
+      <p>Agregá un <code>while</code> que siga pidiendo intentos hasta acertar, y un contador. Al final mostrá en cuántos intentos ganó. Jugalo hasta ganar.</p>
+      <div class="ed" data-k="p_e2"><div class="edbar"><span>adivina_2.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de la etapa 2" style="min-height:230px">import random
+
+secreto = random.randint(1, 100)
+intentos = 0
+intento = 0
+
+# Mientras el intento sea distinto del secreto:
+#   pedí un intento, sumá 1 a intentos y decí si es más alto o más bajo
+# Al final, mostrá en cuántos intentos ganó
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="p_e3">
+      <h3><span class="n">Etapa 3.</span> Versión profesional <span class="done">· ✓ Hecho</span></h3>
+      <p>El juego ya está casi listo: falta la función <code>pedir_intento()</code>. Tiene que pedir un número y, si no es válido, avisar y volver a preguntar (<code>while True</code> + <code>try</code> / <code>except ValueError</code>). Al jugar, escribí una palabra en algún intento para probarla.</p>
+      <div class="ed" data-k="p_e3"><div class="edbar"><span>adivina_final.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de la etapa 3" style="min-height:400px">import random
+
+def pedir_intento():
+    # Pedí un número. Si no es válido, avisá y volvé a pedir.
+    # Cuando sea válido, devolvelo con return.
+    pass
+
+
+secreto = random.randint(1, 100)
+historial = []
+intento = 0
+
+while intento != secreto:
+    intento = pedir_intento()
+    historial.append(intento)
+    if intento < secreto:
+        print("Más alto ↑")
+    elif intento > secreto:
+        print("Más bajo ↓")
+
+print(f"¡Ganaste en {len(historial)} intentos!")
+print("Tus intentos:", historial)</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="p_e4">
+      <h3><span class="n">Etapa 4.</span> Un récord que no se borra <span class="done">· ✓ Hecho</span></h3>
+      <p>Usá lo de la Clase 10: guardá el mejor resultado en <code>record.txt</code> para que siga ahí la próxima vez que juegues. Completá las dos funciones y jugá dos partidas.</p>
+      <div class="ed" data-k="p_e4"><div class="edbar"><span>adivina_record.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de la etapa 4" style="min-height:460px">import random
+
+def leer_record():
+    # Si existe record.txt, devolvé el número que tiene (como int).
+    # Si no existe, devolvé None.
+    # Pista: try / except FileNotFoundError
+    pass
+
+def guardar_record(intentos):
+    # Guardá intentos en record.txt (modo "w"). Ojo: write necesita texto.
+    pass
+
+
+secreto = random.randint(1, 100)
+intentos = 0
+intento = 0
+while intento != secreto:
+    intento = int(input("Tu intento: "))
+    intentos += 1
+    if intento < secreto:
+        print("Más alto ↑")
+    elif intento > secreto:
+        print("Más bajo ↓")
+
+print(f"¡Ganaste en {intentos} intentos!")
+record = leer_record()
+if record is None or intentos < record:
+    print("¡Nuevo récord!")
+    guardar_record(intentos)
+else:
+    print(f"El récord sigue siendo {record} intentos")</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-sigue">
+  <div class="wrap">
+    <h2>Lo que sigue: objetos</h2>
+    <p class="big">Tu juego ya usa casi todo lo de Python. Ahora viene <b>la Programación Orientada a Objetos</b>: otra forma de organizar programas más grandes.</p>
+    <a class="next" href="#clase-12">Seguir con la Clase 12: Clases y objetos →</a>
+  </div>
+</section>
+</main>
+
+
+<main class="lesson" id="clase-12" hidden>
+<section class="hero" id="o-fabrica">
+  <div class="wrap">
+    <h1>Clases y objetos: <b>moldes</b> para crear cosas</h1>
+    <p class="lead">Una <strong>clase</strong> es un molde: dice qué datos tiene algo. Un <strong>objeto</strong> es una cosa concreta hecha con ese molde. Con el molde <code>Mascota</code> podés crear todas las mascotas que quieras, cada una con sus propios datos. Creá algunas:</p>
+    <div class="game">
+      <div class="stage" id="stage12">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="two-in"><div><label for="onom">nombre</label><input id="onom" value="Toby" maxlength="10" autocapitalize="words" autocorrect="off" spellcheck="false"></div><div><label for="oedad">edad</label><input id="oedad" type="number" value="3" min="0" max="30" inputmode="numeric"></div>
+          <div><label for="oesp">especie</label><select id="oesp" style="width:100%;font:16px Inter,sans-serif;min-height:48px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option>perro</option><option>gato</option><option>conejo</option></select></div>
+          <div><label for="ocol">color</label><select id="ocol" style="width:100%;font:16px Inter,sans-serif;min-height:48px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option>marrón</option><option>gris</option><option>blanco</option><option>negro</option><option>naranja</option></select></div></div>
+        <div class="acts"><button class="main" id="omake">Crear objeto</button><button id="oclear">Vaciar</button></div>
+        <div class="objs" id="olist" aria-label="Objetos creados"></div>
+        <div class="attrs" id="oattrs">Tocá un objeto para ver sus atributos.</div>
+        <div class="msg" id="omsg" aria-live="polite"></div>
+      </div>
+    </div>
+    <pre class="code" id="ocode" style="margin-top:16px;max-width:760px;font-size:14px"></pre>
+  </div>
+</section>
+
+<section id="o-porque">
+  <div class="wrap">
+    <h2>¿Para qué sirven?</h2>
+    <p class="big">Un objeto junta en un solo lugar <b>los datos</b> de algo (atributos) y, como vas a ver en la próxima clase, <b>lo que sabe hacer</b> (métodos).</p>
+    <p>Hasta ahora, para guardar una mascota usarías variables sueltas o un diccionario. Funciona con una, pero con cien se vuelve un lío. Con una clase, el molde garantiza que todas tengan los mismos datos:</p>
+    <div class="vs2">
+<pre class="code" style="margin:0"><span class="kw"># Con un diccionario</span>
+toby = {"nombre": "Toby", "edad": 3}
+mia = {"nombre": "Mia", "edda": 2}   <span class="kw"># ¡error de tipeo!</span></pre>
+<pre class="code" style="margin:0"><span class="kw"># Con una clase</span>
+toby = Mascota("Toby", "perro", "marrón", 3)
+mia = Mascota("Mia", "gato", "gris", 2)
+print(mia.edad)   <span class="kw"># 2</span></pre>
+    </div>
+    <p>Así se piensa en Programación Orientada a Objetos (POO): el programa es un conjunto de objetos, cada uno con sus datos. Es la forma en que se organizan casi todos los programas grandes, y la base de la materia de POO de la carrera.</p>
+  </div>
+</section>
+
+<section id="o-anatomia">
+  <div class="wrap">
+    <h2>Cómo se escribe una clase</h2>
+<pre class="code" style="margin-top:8px">class Mascota:
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+
+toby = Mascota("Toby", 3)
+print(toby.nombre)   <span class="kw"># Toby</span></pre>
+    <div class="anat">
+      <div><code>class Mascota:</code><span>define el molde. Por costumbre, el nombre de una clase empieza con mayúscula.</span></div>
+      <div><code>__init__</code><span>el "constructor": se ejecuta solo cada vez que creás un objeto. Prepara sus datos.</span></div>
+      <div><code>self</code><span>el objeto que se está creando. <code>self.nombre</code> es "el nombre de <em>este</em> objeto".</span></div>
+      <div><code>self.nombre = nombre</code><span>guarda el dato que recibió como <strong>atributo</strong> del objeto.</span></div>
+      <div><code>Mascota("Toby", 3)</code><span>crea un objeto. Python pone el <code>self</code> solo: vos pasás el resto.</span></div>
+      <div><code>toby.nombre</code><span>lee un atributo de ese objeto, con un punto.</span></div>
+    </div>
+    <h3 style="margin-top:28px">Desafío: ¿qué hace cada línea?</h3>
+    <div class="quiz" id="oq"></div>
+    <div class="fb" id="oqfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="o-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <p>Cada objeto guarda sus propios datos: cambiar la edad de uno no cambia al otro.</p>
+    <div class="ed" data-k="o_play"><div class="edbar"><span>mascotas.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:250px">class Mascota:
+    def __init__(self, nombre, especie, edad):
+        self.nombre = nombre
+        self.especie = especie
+        self.edad = edad
+
+toby = Mascota("Toby", "perro", 3)
+mia = Mascota("Mia", "gato", 2)
+
+toby.edad = toby.edad + 1   # ¡cumpleaños!
+
+for m in [toby, mia]:
+    print(f"{m.nombre} es un {m.especie} de {m.edad} años")</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="o-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="o_e1">
+      <h3><span class="n">1.</span> Tu primera clase <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá la clase <code>Libro</code> con los atributos <code>titulo</code>, <code>autor</code> y <code>paginas</code>. Creá dos libros y mostrá el título y el autor de cada uno.</p>
+      <div class="ed" data-k="o_e1"><div class="edbar"><span>libro.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:160px"># Creá la clase Libro acá
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="o_e2">
+      <h3><span class="n">2.</span> Una lista de objetos <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá tres alumnos (Ana con 8, Luz con 6 y Tomás con 10), guardalos en una lista, mostrá cada nombre con su nota y al final el promedio.</p>
+      <div class="ed" data-k="o_e2"><div class="edbar"><span>alumnos.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:220px">class Alumno:
+    def __init__(self, nombre, nota):
+        self.nombre = nombre
+        self.nota = nota
+
+# Creá la lista de alumnos, recorrela y mostrá el promedio
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="o_e3">
+      <h3><span class="n">3.</span> Cada objeto es independiente <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá dos contadores <code>a</code> y <code>b</code>. Sumale 1 a <code>a.valor</code> tres veces y después mostrá <code>a.valor</code> y <code>b.valor</code>. ¿Qué esperás que pase con b?</p>
+      <div class="ed" data-k="o_e3"><div class="edbar"><span>contador.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:200px">class Contador:
+    def __init__(self):
+        self.valor = 0
+
+# Creá a y b, sumale 1 a a.valor tres veces y mostrá los dos valores
+</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-13">Seguir con la Clase 13: Métodos y encapsulamiento →</a>
+  </div>
+</section>
+</main>
+<main class="lesson" id="clase-13" hidden>
+<section class="hero" id="m-cuenta">
+  <div class="wrap">
+    <h1>Métodos: lo que un objeto <b>sabe hacer</b></h1>
+    <p class="lead">Los <strong>atributos</strong> son lo que un objeto tiene; los <strong>métodos</strong> son lo que hace. Una cuenta bancaria tiene un saldo y sabe depositar y retirar. Probá las dos versiones y tratá de romperlas:</p>
+    <div class="game">
+      <div class="stage" id="stage13">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="lv" id="mtabs2"><button data-m="0" aria-pressed="true">Sin proteger</button><button data-m="1" aria-pressed="false">Protegida</button></div>
+        <div class="lines" id="mcode2" style="font-size:12.5px;max-height:240px;overflow:auto"></div>
+        <div class="two-in" style="margin-top:10px;grid-template-columns:minmax(0,1fr)"><div><label for="mmonto">monto</label><input id="mmonto" type="number" value="3000" step="1000" min="0" inputmode="numeric"></div></div>
+        <div class="chips" id="mops" style="margin-top:10px"><button data-o="dep">cuenta.depositar(monto)</button><button data-o="ret">cuenta.retirar(monto)</button><button data-o="hack">Desde afuera: saldo = -5000</button></div>
+        <div class="msg" id="mmsg2" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="m-metodos">
+  <div class="wrap">
+    <h2>Cómo se escribe un método</h2>
+    <p>Un método es una función que va adentro de la clase. Su primer parámetro siempre es <code>self</code>, así puede leer y cambiar los atributos de ese objeto.</p>
+<pre class="code">class Mascota:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.energia = 5
+
+    def jugar(self):
+        self.energia -= 1
+        print(f"{self.nombre} jugó. Energía: {self.energia}")
+
+toby = Mascota("Toby")
+toby.jugar()   <span class="kw"># Toby jugó. Energía: 4</span></pre>
+    <div class="two">
+      <div class="card"><div class="k">Al llamarlo, sin self</div><p>Escribís <code>toby.jugar()</code>. Python pasa <code>toby</code> como <code>self</code> automáticamente.</p></div>
+      <div class="card"><div class="k">Cambia el estado</div><p>Los métodos pueden modificar los atributos: el objeto "recuerda" lo que le pasó.</p></div>
+      <div class="card"><div class="k">__str__: cómo se ve</div><p>Si definís <code>def __str__(self): return "…"</code>, <code>print(objeto)</code> muestra ese texto en lugar de algo como <code>&lt;__main__.Mascota object&gt;</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="m-encapsular">
+  <div class="wrap">
+    <h2>Encapsular: cuidar los datos de adentro</h2>
+    <p class="big">Encapsular es que el resto del programa use <b>los métodos</b> y no toque los atributos directamente.</p>
+    <p>Así, el método <code>retirar</code> puede controlar que el saldo no quede negativo. En Python se avisa con un guion bajo al principio, <code>_saldo</code>: significa "esto es interno, no lo toques desde afuera". Python no lo prohíbe del todo: es un acuerdo entre programadores. Con dos guiones, <code>__saldo</code>, cuesta más acceder desde afuera.</p>
+    <h3>Desafío: ¿verdadero o falso?</h3>
+    <div class="quiz" id="mq"></div>
+    <div class="fb" id="mqfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="m-python">
+  <div class="wrap">
+    <h2>Probalo en Python</h2>
+    <div class="ed" data-k="m_play"><div class="edbar"><span>mascota.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:360px">class Mascota:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self._energia = 5
+
+    def jugar(self):
+        if self._energia == 0:
+            print(f"{self.nombre} está muy cansado para jugar")
+        else:
+            self._energia -= 1
+
+    def dormir(self):
+        self._energia = 5
+
+    def __str__(self):
+        return f"{self.nombre} (energía: {self._energia})"
+
+toby = Mascota("Toby")
+for i in range(7):
+    toby.jugar()
+print(toby)
+toby.dormir()
+print(toby)</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="m-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="m_e1">
+      <h3><span class="n">1.</span> Un rectángulo que calcula <span class="done">· ✓ Hecho</span></h3>
+      <p>Agregá los métodos <code>area()</code> y <code>perimetro()</code>. Tienen que <strong>devolver</strong> el resultado con return.</p>
+      <div class="ed" data-k="m_e1"><div class="edbar"><span>rectangulo.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:260px">class Rectangulo:
+    def __init__(self, base, altura):
+        self.base = base
+        self.altura = altura
+
+    # Agregá area() y perimetro()
+
+
+r = Rectangulo(3, 4)
+print(r.area())        # 12
+print(r.perimetro())   # 14</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="m_e2">
+      <h3><span class="n">2.</span> El termo <span class="done">· ✓ Hecho</span></h3>
+      <p>Completá <code>cebar()</code>: si quedan al menos 50 ml, resta 50; si no, muestra &quot;Hay que calentar más agua&quot;. Agregá <code>__str__</code> para que <code>print(termo)</code> muestre <em>Termo con 850 ml</em>.</p>
+      <div class="ed" data-k="m_e2"><div class="edbar"><span>termo.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:280px">class Termo:
+    def __init__(self):
+        self.agua = 1000   # mililitros
+
+    # Agregá cebar() y __str__
+
+
+termo = Termo()
+termo.cebar()
+termo.cebar()
+termo.cebar()
+print(termo)   # Termo con 850 ml</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="m_e3">
+      <h3><span class="n">3.</span> Una cuenta que se cuida <span class="done">· ✓ Hecho</span></h3>
+      <p>Agregá <code>retirar(monto)</code>: si alcanza el saldo, lo resta; si no, muestra &quot;Saldo insuficiente&quot; y no cambia nada.</p>
+      <div class="ed" data-k="m_e3"><div class="edbar"><span>cuenta.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:340px">class Cuenta:
+    def __init__(self, titular):
+        self.titular = titular
+        self._saldo = 0
+
+    def depositar(self, monto):
+        self._saldo += monto
+
+    # Agregá retirar(monto)
+
+    def saldo(self):
+        return self._saldo
+
+
+c = Cuenta("Ana")
+c.depositar(1000)
+c.retirar(300)
+c.retirar(5000)    # Saldo insuficiente
+print(c.saldo())   # 700</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-14">Seguir con la Clase 14: Herencia y polimorfismo →</a>
+  </div>
+</section>
+</main>
+<main class="lesson" id="clase-14" hidden>
+<section class="hero" id="h-arbol">
+  <div class="wrap">
+    <h1>Herencia: clases que <b>heredan</b> de otras</h1>
+    <p class="lead">Perro, Gato y Vaca son animales: todos tienen nombre y duermen igual. Con <strong>herencia</strong> escribís lo común una vez en la clase <code>Animal</code>, y cada clase hija agrega o cambia lo suyo. Mirá el código de cada clase y hacelos hablar y dormir:</p>
+    <div class="game">
+      <div class="stage" id="stage14">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <div class="lv" id="htabs"></div>
+        <div class="lines" id="hcode" style="font-size:12.5px;max-height:250px;overflow:auto"></div>
+        <div class="chips" style="margin-top:12px"><button class="main" id="hhablar" style="min-height:44px">for a in animales: a.hablar()</button><button id="hdormir" style="min-height:44px">for a in animales: a.dormir()</button></div>
+        <div class="msg" id="hmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="h-herencia">
+  <div class="wrap">
+    <h2>Cómo se hereda</h2>
+<pre class="code">class Animal:                       <span class="kw"># clase madre</span>
+    def __init__(self, nombre):
+        self.nombre = nombre
+    def dormir(self):
+        return f"{self.nombre}: Zzz"
+
+class Vaca(Animal):                 <span class="kw"># Vaca hereda de Animal</span>
+    def __init__(self, nombre, litros):
+        super().__init__(nombre)    <span class="kw"># usa el __init__ de Animal</span>
+        self.litros = litros        <span class="kw"># y agrega lo suyo</span></pre>
+    <div class="two">
+      <div class="card"><div class="k">class Hija(Madre):</div><p>La hija recibe todos los atributos y métodos de la madre sin escribirlos de nuevo.</p></div>
+      <div class="card"><div class="k">super()</div><p>Llama a la versión de la madre. Lo más común: <code>super().__init__(...)</code> para no repetir el constructor.</p></div>
+      <div class="card"><div class="k">Sobrescribir</div><p>Si la hija define un método con el mismo nombre, se usa el suyo. Así Perro cambia <code>hablar()</code>.</p></div>
+    </div>
+    <h3 style="margin-top:28px">¿Cuándo usar herencia? La prueba del "es un"</h3>
+    <p>Usá herencia si se cumple "<strong>B es un A</strong>": un perro <em>es un</em> animal. Si en cambio "B <em>tiene un</em> A" (un auto <em>tiene</em> ruedas), no es herencia: el objeto guarda al otro como atributo. ¿Herencia o no?</p>
+    <div class="quiz" id="hq"></div>
+    <div class="fb" id="hqfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="h-poli">
+  <div class="wrap">
+    <h2>Polimorfismo: misma orden, distinta respuesta</h2>
+    <p class="big">Si todos los objetos tienen un método con el mismo nombre, podés tratarlos igual y <b>cada uno responde a su manera</b>.</p>
+    <p>Es lo que pasó con el botón <code>a.hablar()</code>: el for no pregunta "¿sos perro o gato?". Le pide a cada uno que hable, y cada clase sabe cómo hacerlo. Si mañana agregás un Pato, el for no cambia.</p>
+    <div class="ed" data-k="h_play"><div class="edbar"><span>figuras.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor de código" style="min-height:360px">import math
+
+class Figura:
+    def area(self):
+        return 0
+
+class Rectangulo(Figura):
+    def __init__(self, base, altura):
+        self.base = base
+        self.altura = altura
+    def area(self):
+        return self.base * self.altura
+
+class Circulo(Figura):
+    def __init__(self, radio):
+        self.radio = radio
+    def area(self):
+        return math.pi * self.radio ** 2
+
+for f in [Rectangulo(3, 4), Circulo(1), Rectangulo(2, 2)]:
+    print(type(f).__name__, round(f.area(), 2))</textarea><pre class="out" aria-live="polite"></pre></div>
+  </div>
+</section>
+
+<section id="h-ejercicios">
+  <div class="wrap">
+    <h2>Ejercicios</h2>
+    <div class="ex" data-ck="h_e1">
+      <h3><span class="n">1.</span> Empleado y gerente <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá <code>Gerente</code>, que hereda de <code>Empleado</code>. Recibe además un <code>bono</code> y su <code>sueldo()</code> devuelve el sueldo base más el bono. Usá <code>super().__init__</code>.</p>
+      <div class="ed" data-k="h_e1"><div class="edbar"><span>empleados.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 1" style="min-height:330px">class Empleado:
+    def __init__(self, nombre, sueldo_base):
+        self.nombre = nombre
+        self.sueldo_base = sueldo_base
+
+    def sueldo(self):
+        return self.sueldo_base
+
+# Creá la clase Gerente acá
+
+
+print(Empleado("Ana", 500000).sueldo())          # 500000
+print(Gerente("Luz", 800000, 200000).sueldo())   # 1000000</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="h_e2">
+      <h3><span class="n">2.</span> La banda <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá <code>Guitarra</code> y <code>Bombo</code>, que heredan de <code>Instrumento</code> y cambian <code>tocar()</code> por su propio sonido.</p>
+      <div class="ed" data-k="h_e2"><div class="edbar"><span>banda.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 2" style="min-height:330px">class Instrumento:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def tocar(self):
+        return "..."
+
+# Creá Guitarra y Bombo acá
+
+
+banda = [Guitarra("guitarra"), Bombo("bombo")]
+for i in banda:
+    print(i.nombre, "hace", i.tocar())</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="h_e3">
+      <h3><span class="n">3.</span> El área total <span class="done">· ✓ Hecho</span></h3>
+      <p>Creá <code>Cuadrado(lado)</code> y <code>Circulo(radio)</code>, que heredan de <code>Figura</code> y calculan su propia <code>area()</code>. El total tiene que dar 16.14.</p>
+      <div class="ed" data-k="h_e3"><div class="edbar"><span>areas.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio 3" style="min-height:330px">import math
+
+class Figura:
+    def area(self):
+        return 0
+
+# Creá Cuadrado y Circulo acá
+
+
+figuras = [Cuadrado(2), Circulo(1), Cuadrado(3)]
+total = 0
+for f in figuras:
+    total += f.area()
+print(round(total, 2))   # 16.14</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <a class="next" href="#clase-15">Ir al proyecto final →</a>
+  </div>
+</section>
+</main>
+<main class="lesson" id="clase-15" hidden>
+<section class="hero" id="z-biblio">
+  <div class="wrap">
+    <h1>Proyecto final: <b>una biblioteca</b> con objetos</h1>
+    <p class="lead">Vas a programar un sistema de préstamos de libros con varias clases trabajando juntas, que además guarda todo en un archivo. Así se ve funcionando. Probalo: prestá, devolvé y tratá de prestar un libro que ya no está:</p>
+    <div class="game">
+      <div class="stage" id="stage15">Cargando el mundo 3D…</div>
+      <div class="panel">
+        <p class="prom" style="margin-top:0">Elegí un libro:</p>
+        <div class="lbsel" id="zbooks"></div>
+        <div class="two-in" style="margin-top:12px;grid-template-columns:minmax(0,1fr)"><div><label for="zsocio">socio</label><input id="zsocio" value="Ana" maxlength="12" autocapitalize="words" autocorrect="off" spellcheck="false"></div></div>
+        <div class="acts"><button class="main" id="zprest">bib.prestar(…)</button><button id="zdev">bib.devolver(…)</button></div>
+        <pre class="code" id="zcode" style="margin:12px 0 0;font-size:13px"></pre>
+        <div class="msg" id="zmsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="z-plan">
+  <div class="wrap">
+    <h2>Primero, el diseño</h2>
+    <p>En POO, antes de programar se decide <strong>qué clases hay y de qué se encarga cada una</strong>. Este proyecto tiene dos:</p>
+    <div class="vs2">
+      <div class="uml"><div>Libro</div><div>titulo<br>autor<br>prestado</div><div>prestar()<br>devolver()<br>__str__()</div></div>
+      <div class="uml"><div>Biblioteca</div><div>libros  <span style="color:var(--dusk)"># lista de Libro</span></div><div>agregar(libro)<br>buscar(titulo)<br>prestar(titulo)<br>listar()<br>guardar(archivo)<br>cargar(archivo)</div></div>
+    </div>
+    <p>Fijate: la Biblioteca <em>tiene</em> libros (no <em>es</em> un libro), así que no hereda: guarda una lista de objetos Libro. ¿Qué clase se encarga de cada cosa?</p>
+    <div class="quiz" id="zq"></div>
+    <div class="fb" id="zqfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="z-construir">
+  <div class="wrap">
+    <h2>Construilo en 3 etapas</h2>
+    <div class="ex" data-ck="z_e1">
+      <h3><span class="n">Etapa 1.</span> La clase Libro <span class="done">· ✓ Hecho</span></h3>
+      <p>Completá los métodos. Los comentarios de los print dicen qué tiene que salir.</p>
+      <div class="ed" data-k="z_e1"><div class="edbar"><span>libro.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio Etapa 1" style="min-height:430px">class Libro:
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
+        self.autor = autor
+        self.prestado = False
+
+    # prestar(): si ya está prestado, devolvé False;
+    #            si no, marcalo como prestado y devolvé True
+    # devolver(): marcalo como disponible
+    # __str__: "Rayuela - Cortázar (disponible)" o "(prestado)"
+
+
+libro = Libro("Rayuela", "Cortázar")
+print(libro)            # Rayuela - Cortázar (disponible)
+print(libro.prestar())  # True
+print(libro.prestar())  # False
+print(libro)            # Rayuela - Cortázar (prestado)
+libro.devolver()
+print(libro)            # Rayuela - Cortázar (disponible)</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="z_e2">
+      <h3><span class="n">Etapa 2.</span> La clase Biblioteca <span class="done">· ✓ Hecho</span></h3>
+      <p>Partimos de una clase Libro terminada. Programá la Biblioteca: guarda una lista de libros y usa sus métodos.</p>
+      <div class="ed" data-k="z_e2"><div class="edbar"><span>biblioteca.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio Etapa 2" style="min-height:560px">class Libro:
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
+        self.autor = autor
+        self.prestado = False
+
+    def prestar(self):
+        if self.prestado:
+            return False
+        self.prestado = True
+        return True
+
+    def devolver(self):
+        self.prestado = False
+
+    def __str__(self):
+        estado = "prestado" if self.prestado else "disponible"
+        return f"{self.titulo} - {self.autor} ({estado})"
+
+
+class Biblioteca:
+    def __init__(self):
+        self.libros = []
+
+    # agregar(libro): suma el libro a la lista
+    # buscar(titulo): devuelve el libro con ese título, o None
+    # prestar(titulo): usa buscar() y muestra uno de estos mensajes:
+    #   "Prestado: Rayuela" / "Rayuela no está disponible" / "No tenemos El Aleph"
+    # listar(): muestra cada libro con print(libro)
+
+
+bib = Biblioteca()
+bib.agregar(Libro("Rayuela", "Cortázar"))
+bib.agregar(Libro("Ficciones", "Borges"))
+bib.prestar("Rayuela")
+bib.prestar("Rayuela")
+bib.prestar("El Aleph")
+bib.listar()</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="ex" data-ck="z_e3">
+      <h3><span class="n">Etapa 3.</span> Guardar y cargar <span class="done">· ✓ Hecho</span></h3>
+      <p>Agregá <code>guardar(archivo)</code> y <code>cargar(archivo)</code>. Cada línea del archivo: <code>titulo,autor,prestado</code>. Ojo: al leer, <code>prestado</code> llega como el texto &quot;True&quot; o &quot;False&quot;.</p>
+      <div class="ed" data-k="z_e3"><div class="edbar"><span>biblioteca_final.py</span><button class="main run">▶ Ejecutar</button></div><textarea spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Editor del ejercicio Etapa 3" style="min-height:640px">class Libro:
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
+        self.autor = autor
+        self.prestado = False
+
+    def prestar(self):
+        if self.prestado:
+            return False
+        self.prestado = True
+        return True
+
+    def devolver(self):
+        self.prestado = False
+
+    def __str__(self):
+        estado = "prestado" if self.prestado else "disponible"
+        return f"{self.titulo} - {self.autor} ({estado})"
+
+
+class Biblioteca:
+    def __init__(self):
+        self.libros = []
+
+    def agregar(self, libro):
+        self.libros.append(libro)
+
+    def buscar(self, titulo):
+        for libro in self.libros:
+            if libro.titulo == titulo:
+                return libro
+        return None
+
+    def prestar(self, titulo):
+        libro = self.buscar(titulo)
+        if libro is None:
+            print(f"No tenemos {titulo}")
+        elif libro.prestar():
+            print(f"Prestado: {titulo}")
+        else:
+            print(f"{titulo} no está disponible")
+
+    def listar(self):
+        for libro in self.libros:
+            print(libro)
+
+    # guardar(archivo): escribí una línea por libro: titulo,autor,prestado
+    # cargar(archivo): leé el archivo y agregá un Libro por línea
+    #                  (si prestado era "True", marcalo como prestado)
+
+
+bib = Biblioteca()
+bib.agregar(Libro("Rayuela", "Cortázar"))
+bib.agregar(Libro("Ficciones", "Borges"))
+bib.prestar("Rayuela")
+bib.guardar("biblioteca.csv")
+
+copia = Biblioteca()
+copia.cargar("biblioteca.csv")
+copia.listar()   # Rayuela prestado y Ficciones disponible</textarea><pre class="out" aria-live="polite"></pre></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-final">
+  <div class="wrap">
+    <h2>¿Y ahora qué?</h2>
+    <p>Terminaste la versión 1 del curso: Python desde cero y tus primeros programas con objetos.</p>
+    <div class="done-card"><h3>Completaste</h3><b id="tot">0</b><p style="margin:8px 0 0;font-weight:600" id="totp">actividades del curso</p></div>
+    <div class="two">
+      <div class="card"><div class="k">Practicá todos los días</div><p>Media hora por día rinde más que cinco horas un domingo. Rehacé los ejercicios sin mirar y cambiales algo.</p></div>
+      <div class="card"><div class="k">Armá proyectos propios</div><p>Una calculadora de gastos, un juego de preguntas, un conversor de unidades. Los proyectos son tu portfolio.</p></div>
+      <div class="card"><div class="k">Lo que viene en la versión 2</div><p>Composición, clases abstractas, testing, bases de datos con SQL y una primera app web. Todo se apoya en lo que viste acá.</p></div>
+      <div class="card"><div class="k">Subí tus proyectos a GitHub</div><p>Pasá el juego y la biblioteca a tu compu (Clase 0) y publicalos: son tu primer portfolio.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<main class="lesson" id="clase-0" hidden>
+<section class="hero" id="x-vscode">
+  <div class="wrap">
+    <h1>Clase 0: preparar <b>tu compu</b> con Python y VS Code</h1>
+    <p class="lead">Los programadores trabajan con Python instalado en su compu y un editor de código. En este curso también podés programar en el navegador, pero conviene tener todo listo desde el principio. El más usado es <strong>Visual Studio Code</strong> (VS Code): gratis y disponible para Windows, macOS y Linux. Antes de instalar nada, probá este simulador y seguí las misiones.</p>
+    <p style="font-size:15px;color:var(--mute);margin-top:-8px">¿Estás en el celular o todavía no podés instalar? Podés empezar igual por la <a href="#clase-1" style="color:var(--rose)">Clase 1</a>: todo el curso funciona en el navegador. Volvé acá cuando tengas una compu.</p>
+    <div class="mbar"><span id="vxstep"></span><div class="steps" id="vxdots"></div></div>
+    <p class="msg" id="vxmsg" aria-live="polite" style="margin:0 0 12px"></p>
+    <div class="vs" id="vs">
+      <div class="vs-top"><div class="vs-dots"><i></i><i></i><i></i></div><button class="vs-pal" id="vxpal">Buscar o ejecutar comando (Ctrl+Shift+P)</button></div>
+      <div class="vs-body">
+        <div class="vs-act">
+          <button data-v="files" aria-label="Explorador" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></button>
+          <button data-v="search" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
+          <button data-v="git" aria-label="Control de código fuente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-11 6"/></svg></button>
+          <button data-v="ext" aria-label="Extensiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="7" height="7"/><rect x="11" y="11" width="7" height="7"/><rect x="11" y="3" width="7" height="7" transform="rotate(12 14 6)"/><rect x="3" y="3" width="7" height="7"/></svg></button>
+        </div>
+        <div class="vs-side" id="vxside"></div>
+        <div class="vs-main">
+          <div class="vs-tabs" id="vxtabs"></div>
+          <div class="vs-ed" id="vxed"></div>
+          <div class="vs-term" id="vxterm"><small>TERMINAL</small></div>
+        </div>
+        <div class="vs-menu" id="vxmenu" hidden></div>
+      </div>
+      <div class="vs-status"><button id="vxint">Seleccionar intérprete</button><span>UTF-8</span><span>Python</span></div>
+    </div>
+    <p style="font-size:14px;color:var(--dusk);margin-top:10px">Simulador simplificado: el VS Code real tiene más opciones, pero los pasos son estos.</p>
+  </div>
+</section>
+
+<section id="x-instalar">
+  <div class="wrap">
+    <h2>Paso 1: instalar Python</h2>
+    <p>Elegí tu sistema operativo:</p>
+    <div class="ostabs" id="ostabs"><button data-os="win" aria-pressed="true">Windows</button><button data-os="mac" aria-pressed="false">macOS</button><button data-os="lin" aria-pressed="false">Linux</button></div>
+    <ol class="inst" data-os="win">
+      <li><strong>Instalá el "Python install manager".</strong> Es la forma oficial y recomendada en Windows desde Python 3.14. Buscalo en la app <strong>Microsoft Store</strong> y tocá Instalar, o descargalo desde python.org/downloads.</li>
+      <li><strong>Abrí una terminal</strong> (tecla Windows, escribí "PowerShell" y Enter) y escribí <code>python</code>. La primera vez puede hacerte algunas preguntas de configuración, como agregar una carpeta al PATH: aceptalas. Así se instala la última versión de Python.<div class="cmd"><code>python</code><button data-copy="python">Copiar</button></div></li>
+      <li><strong>Verificá que funcione.</strong> Tiene que responder con la versión, por ejemplo Python 3.15.0.<div class="cmd"><code>python --version</code><button data-copy="python --version">Copiar</button></div></li>
+    </ol>
+    <ol class="inst" data-os="mac" hidden>
+      <li><strong>Descargá el instalador</strong> desde python.org/downloads (botón "Download Python 3.x") y abrilo. Seguí los pasos con Continuar.</li>
+      <li><strong>Abrí la Terminal</strong> (Cmd + Espacio, escribí "Terminal").</li>
+      <li><strong>Verificá.</strong> En Mac se usa <code>python3</code> en lugar de <code>python</code> (y <code>pip3</code> en lugar de <code>pip</code>), salvo dentro de un entorno virtual.<div class="cmd"><code>python3 --version</code><button data-copy="python3 --version">Copiar</button></div></li>
+    </ol>
+    <ol class="inst" data-os="lin" hidden>
+      <li><strong>Casi seguro ya lo tenés.</strong> La mayoría de las distribuciones traen Python. Abrí la terminal y fijate:<div class="cmd"><code>python3 --version</code><button data-copy="python3 --version">Copiar</button></div></li>
+      <li><strong>Instalá lo necesario para entornos virtuales</strong> (en Ubuntu o Debian):<div class="cmd"><code>sudo apt update && sudo apt install python3-venv python3-pip</code><button data-copy="sudo apt update && sudo apt install python3-venv python3-pip">Copiar</button></div></li>
+    </ol>
+    <h2 style="margin-top:48px">Paso 2: instalar VS Code</h2>
+    <ol class="inst">
+      <li><strong>Descargalo</strong> gratis desde code.visualstudio.com e instalalo como cualquier programa. En Windows, si el instalador ofrece "Agregar a PATH" y "Abrir con Code", dejalas marcadas.</li>
+      <li><strong>Instalá la extensión Python</strong> de Microsoft: abrí Extensiones (el ícono de los cuadraditos o Ctrl+Shift+X), buscá "Python" y tocá Install. Trae autocompletado, detección de errores y depurador. VS Code no incluye Python: la extensión lo conecta con el que instalaste.</li>
+      <li><strong>Opcional:</strong> la extensión "Spanish Language Pack" pone VS Code en español.</li>
+    </ol>
+    <div class="card" style="margin-top:16px;max-width:820px"><div class="k">¿Visual Studio o Visual Studio Code?</div><p>Son programas distintos. <strong>Visual Studio</strong> es un entorno pesado, pensado sobre todo para C# y .NET. <strong>Visual Studio Code</strong> es un editor liviano que sirve para casi cualquier lenguaje, y es el más usado para Python. Para este curso, VS Code.</p></div>
+  </div>
+</section>
+
+<section id="x-terminal">
+  <div class="wrap">
+    <h2>Paso 3: tu primer proyecto desde la terminal</h2>
+    <p>La terminal es una ventana donde le das órdenes a la compu escribiendo. Practicá acá los comandos para armar un proyecto, sin miedo a romper nada. Escribí cada comando y apretá Enter:</p>
+    <div class="ostabs" id="tos"><button data-t="win" aria-pressed="true">Windows (PowerShell)</button><button data-t="mac" aria-pressed="false">macOS / Linux</button></div>
+    <div class="term">
+      <div class="tbox"><div class="tlog" id="tlog" aria-live="polite"></div><form class="tin" id="tform"><span id="tprompt"></span><input id="tcmd" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Comando"></form></div>
+      <div><ol class="tasks" id="ttasks"></ol><div class="acts"><button id="thint">Ver pista</button><button id="treset2">Empezar de nuevo</button></div><div class="tree" id="ttree"></div></div>
+    </div>
+    <div class="ops" style="margin-top:24px">
+      <div><b>mkdir</b> crear carpeta<code>mkdir fotos</code>"make directory"</div>
+      <div><b>cd</b> entrar a carpeta<code>cd fotos</code><code style="display:inline">cd ..</code> vuelve atrás</div>
+      <div><b>ls / dir</b> ver qué hay<code>ls</code>lista los archivos</div>
+      <div><b>python -m venv</b> entorno<code>python -m venv .venv</code>una caja aislada</div>
+    </div>
+    <h3 style="margin-top:28px">¿Por qué un entorno virtual?</h3>
+    <p>Cada proyecto necesita sus propias librerías (por ejemplo, <code>requests</code> para conectarse a internet). Si instalás todo en el Python general de la compu, con el tiempo los proyectos se pisan entre sí. El entorno virtual <code>.venv</code> es una carpeta con un Python propio para ese proyecto. Se crea una vez y se activa cada vez que trabajás. Cuando está activo, la terminal muestra <code>(.venv)</code> al principio.</p>
+  </div>
+</section>
+
+<section id="x-estructura">
+  <div class="wrap">
+    <h2>Cómo se organiza un proyecto</h2>
+<pre class="tree" style="max-width:620px">mi_proyecto/
+├── .venv/             <span style="color:var(--dusk)"># el entorno virtual (no se sube a GitHub)</span>
+├── main.py            <span style="color:var(--dusk)"># el programa principal</span>
+├── utilidades.py      <span style="color:var(--dusk)"># tus funciones, en otro archivo</span>
+├── requirements.txt   <span style="color:var(--dusk)"># las librerías que usa</span>
+├── README.md          <span style="color:var(--dusk)"># qué es y cómo usarlo</span>
+└── .gitignore         <span style="color:var(--dusk)"># lo que Git tiene que ignorar</span></pre>
+    <p style="margin-top:20px">Cuando el programa crece, lo dividís en archivos. Cada archivo <code>.py</code> es un <strong>módulo</strong> y podés usar sus funciones desde otro con <code>import</code>:</p>
+    <div class="two" style="margin-top:0">
+<pre class="code" style="margin:0"><span class="kw"># utilidades.py</span>
+def saludar(nombre):
+    return f"Hola, {nombre}"</pre>
+<pre class="code" style="margin:0"><span class="kw"># main.py</span>
+from utilidades import saludar
+
+def main():
+    print(saludar("Ana"))
+
+if __name__ == "__main__":
+    main()</pre>
+    </div>
+    <p><code>if __name__ == "__main__":</code> significa "ejecutá esto solo si corrieron este archivo directamente". Así, si otro archivo importa <code>main.py</code>, no se ejecuta todo solo. Lo vas a ver en casi todos los proyectos.</p>
+    <h3>Desafío: ¿para qué sirve cada cosa?</h3>
+    <div class="quiz" id="xq"></div>
+    <div class="fb" id="xqfb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="x-config">
+  <div class="wrap">
+    <h2>Configuración y atajos que te ahorran tiempo</h2>
+    <div class="ops">
+      <div><b>Ctrl+Shift+P</b> paleta<code>buscás cualquier comando</code>Cmd+Shift+P en Mac</div>
+      <div><b>Ctrl+ñ</b> terminal<code>abre y cierra la terminal</code>Ctrl+` en teclado inglés</div>
+      <div><b>F5</b> depurar<code>ejecuta paso a paso</code>con puntos de interrupción</div>
+      <div><b>Ctrl+/</b> comentar<code># comenta la línea</code>Cmd+/ en Mac</div>
+      <div><b>Alt+↑ ↓</b> mover línea<code>sube o baja la línea</code>Option en Mac</div>
+      <div><b>Ctrl+D</b> multicursor<code>selecciona la siguiente igual</code>para renombrar rápido</div>
+    </div>
+    <h3>Ajustes recomendados</h3>
+    <p>Abrí la paleta, buscá <strong>"Preferences: Open User Settings (JSON)"</strong> y agregá estas líneas. Guardan solos, formatean el código al guardar y agrandan la letra. Para el formateo, instalá antes la extensión <strong>Ruff</strong>.</p>
+    <div class="cmd" style="max-width:620px;align-items:flex-start"><code>{
+  "files.autoSave": "afterDelay",
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "editor.fontSize": 16
+}</code><button data-copy='{
+  "files.autoSave": "afterDelay",
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "editor.fontSize": 16
+}'>Copiar</button></div>
+    <h3 style="margin-top:28px">El depurador: ver tu programa en cámara lenta</h3>
+    <p>Hacé clic a la izquierda del número de una línea: aparece un punto rojo (un <strong>punto de interrupción</strong>). Apretá F5 y elegí "Python File". El programa se frena en esa línea y te muestra el valor de cada variable, como en las actividades "paso a paso" del curso. Con F10 avanzás una línea.</p>
+    <h3 style="margin-top:28px">Si algo no funciona</h3>
+    <div class="trouble">
+      <details><summary>Windows: "python no se reconoce como un comando"</summary><p>Cerrá y volvé a abrir la terminal. Si sigue, ejecutá <code>py install --configure</code> para revisar la configuración del install manager. En las versiones con el instalador viejo, faltaba marcar "Add python.exe to PATH".</p></details>
+      <details><summary>Windows: PowerShell no deja activar el entorno</summary><p>Si aparece un error sobre "ejecución de scripts deshabilitada", ejecutá una vez <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, respondé S y probá de nuevo.</p></details>
+      <details><summary>Mac o Linux: "command not found: python"</summary><p>Usá <code>python3</code> y <code>pip3</code>. Dentro de un entorno virtual activado, <code>python</code> funciona.</p></details>
+      <details><summary>VS Code no encuentra las librerías que instalé</summary><p>Seguramente está usando otro Python. Tocá la versión de Python abajo a la derecha (o en la paleta, "Python: Select Interpreter") y elegí el que dice <code>.venv</code>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="x-git">
+  <div class="wrap">
+    <h2>Guardar tu historial con Git y subirlo a GitHub</h2>
+    <p><strong>Git</strong> guarda "fotos" de tu proyecto (commits) para volver atrás si algo se rompe. <strong>GitHub</strong> es una página para guardar esos proyectos en internet y mostrarlos: es tu portfolio. Instalá Git desde git-scm.com y, dentro de la carpeta del proyecto:</p>
+    <div class="cmd" style="max-width:620px"><code>git init</code><button data-copy="git init">Copiar</button></div><p style="font-size:15px;color:var(--mute);margin:4px 0 10px">Convierte la carpeta en un repositorio (una vez por proyecto).</p>
+    <div class="cmd" style="max-width:620px"><code>git add .</code><button data-copy="git add .">Copiar</button></div><p style="font-size:15px;color:var(--mute);margin:4px 0 10px">Prepara todos los cambios para la foto.</p>
+    <div class="cmd" style="max-width:620px"><code>git commit -m "Primera versión del juego"</code><button data-copy='git commit -m "Primera versión del juego"'>Copiar</button></div><p style="font-size:15px;color:var(--mute);margin:4px 0 10px">Saca la foto con un mensaje que explique qué cambió.</p>
+    <p>Antes, creá un archivo <code>.gitignore</code> para que Git no suba el entorno virtual:</p>
+    <div class="cmd" style="max-width:620px;align-items:flex-start"><code>.venv/
+__pycache__/</code><button data-copy=".venv/
+__pycache__/">Copiar</button></div>
+    <p style="margin-top:16px">VS Code también lo hace con botones: el ícono de <strong>Control de código fuente</strong> (las ramitas) muestra los cambios, y desde ahí hacés commit y publicás en GitHub sin escribir comandos.</p>
+  </div>
+</section>
+
+<section id="x-check">
+  <div class="wrap">
+    <h2>Ahora, en tu compu</h2>
+    <p>Marcá cada paso a medida que lo hacés de verdad. Se guarda en este navegador.</p>
+    <ul class="chk" id="xchk"></ul>
+    <div class="fb" id="xchkfb" aria-live="polite"></div>
+    <a class="next" href="#clase-1">Empezar con la Clase 1 →</a>
+  </div>
+</section>
+</main>
+
+<section id="temario" class="course-only">
+  <div class="wrap">
+    <h2>El camino completo</h2>
+    <p>Dieciséis clases, de la 0 a la 15: instalar todo, los fundamentos de Python, cómo organizar el código y una introducción a la Programación Orientada a Objetos.</p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+<footer><div class="wrap"><a href="/privacidad" style="color:inherit">Privacidad</a> · Python desde cero e introducción a la Programación Orientada a Objetos · Versión 1</div></footer>

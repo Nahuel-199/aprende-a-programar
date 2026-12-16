@@ -1,0 +1,9 @@
+allowBuilds:
+  '@firebase/util': false
+  protobufjs: false
+minimumReleaseAgeExclude:
+  - '@firebase/auth-compat@0.6.18'
+  - '@firebase/auth@1.13.13'
+  - '@firebase/database-compat@2.1.10'
+  - '@firebase/database@1.1.8'
+  - firebase@13.5.1

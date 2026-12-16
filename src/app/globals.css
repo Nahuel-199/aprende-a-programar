@@ -1,0 +1,183 @@
+/* Estilos propios de la app Next.js (los del curso están en legacy.css) */
+
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.auth button {
+  min-height: 40px;
+  font-size: 14px;
+  padding: 0 14px;
+}
+.auth .av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: #1a0f1f;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: none;
+}
+.auth-name {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.auth-name small {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--dusk);
+}
+.auth-err {
+  font-size: 13px;
+  color: var(--bad);
+  max-width: 260px;
+}
+
+.save-hint {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-top: 24px;
+  max-width: 720px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.save-hint strong {
+  color: var(--ink);
+}
+
+.legal {
+  max-width: 760px;
+}
+.legal h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 32px;
+}
+.legal a {
+  color: var(--rose);
+}
+
+/* Encabezado del curso en pantallas angostas: el título ocupa su propia línea */
+.top .wrap {
+  row-gap: 8px;
+}
+#auth-slot {
+  display: flex;
+}
+@media (max-width: 640px) {
+  .top .brand {
+    flex: 1 1 100%;
+    padding-top: 8px;
+  }
+  #auth-slot {
+    flex: 1;
+  }
+  /* En pantallas angostas el aviso junto al botón sobra: el botón ya lo dice */
+  .auth-local {
+    display: none;
+  }
+}
+
+/* Indicadores de carga */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--mute);
+  font-size: 15px;
+  text-align: center;
+}
+.spin {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--rose);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.page-loading,
+.course-loading {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  padding: 48px 16px;
+}
+.course-loading button {
+  margin-top: 6px;
+}
+
+/* Al cambiar de clase, la nueva aparece con un fundido suave */
+.lesson:not([hidden]) {
+  animation: lesson-in 0.3s ease-out;
+}
+@keyframes lesson-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Página 404 */
+.nf {
+  min-height: calc(100vh - 61px);
+  display: flex;
+  align-items: center;
+}
+.nf-num {
+  font: 700 clamp(72px, 16vw, 140px) / 1 "Inter Tight", sans-serif;
+  color: var(--rose);
+  margin: 0 0 8px;
+  letter-spacing: -2px;
+}
+.nf-code {
+  margin-bottom: 28px;
+}
+.nf-err {
+  color: var(--bad);
+}
+.nf-acts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover {
+  border-color: var(--dusk);
+}
+.btn.main {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #1a0f1f;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
+}
